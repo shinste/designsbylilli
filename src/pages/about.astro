@@ -1,0 +1,125 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import AboutRail from "../components/layout/AboutRail.astro";
+import PortfolioNav from "../components/navigation/PortfolioNav.astro";
+
+const jobs = [
+  {
+    index: "00",
+    dates: "APR 2025 – PRESENT",
+    title: "Product Designer @ HP",
+    copy: "Launching the first ever AI Setup and Onboarding experience on the HP app.",
+    tone: "hp",
+  },
+  {
+    index: "01",
+    dates: "NOV 2024 – APR 2025",
+    title: "Product Designer @ Cisco Meraki",
+    copy: "Redesigned Cisco Meraki's Security Center to streamline security workflows through enhanced search, filtering, and information architecture. Spearheaded the Save Filter feature to simplify repetitive tasks and reduce reliance on external tools. Collaborated with Product and Engineering to translate user insights into scalable solutions that improved usability and administrator satisfaction.",
+    tone: "cisco",
+  },
+  {
+    index: "02",
+    dates: "JAN 2024 – JUN 2024",
+    title: "Product Designer @ Expedia",
+    copy: "Drove end-to-end product design for Expedia's group travel experience, translating user research into intuitive solutions for collaborative planning and booking. Designed and prototyped key features, including in-app messaging and flight comparison, then leveraged usability testing to refine interactions, streamline navigation, and improve task completion across the travel planning journey.",
+    tone: "expedia",
+  },
+  {
+    index: "03",
+    dates: "JUN 2023 – AUG 2023",
+    title: "UX Design Intern @ GEICO",
+    copy: "Designed a new end-to-end telematics experience within the GEICO app, translating ambiguous product requirements into intuitive user flows and interactive prototypes. Partnered with Product and Engineering to shape the experience from concept to validation, improving usability and simplifying how customers explore personalized driving insights.",
+    tone: "geico",
+  },
+  {
+    index: "04",
+    dates: "OCT 2022 – FEB 2023",
+    title: "UX Design Intern @ Genemod",
+    copy: "Redesigned data capture and collaboration workflows for Genemod's lab management platform, translating user research, card sorting, and competitive analysis into intuitive, scalable solutions.",
+    tone: "genemod",
+  },
+];
+---
+
+<BaseLayout
+  title="About · Lilli An"
+  description="Get to know Lilli An, a product designer focused on accessibility, inclusivity, and human-centered work."
+>
+  <div class="landing-bg" aria-hidden="true">
+    <img src="/landing/bg.png" alt="" />
+  </div>
+  <div class="landing-bg-wash" aria-hidden="true"></div>
+
+  <div class="about-page">
+    <PortfolioNav current="about" />
+
+    <div class="about-layout">
+      <AboutRail />
+
+      <main class="panel about-panel">
+        <div class="about-banner">
+          <img
+            src="/about/banner.png"
+            alt="Line drawings of cats, a bunny, a book, and other small characters"
+          />
+        </div>
+
+        <section class="about-section" aria-labelledby="about-heading">
+          <p class="index mono">01 / ABOUT</p>
+          <h1 id="about-heading">Get to know Lilli</h1>
+          <p>
+            I am a designer that looks to create a safe space in the tech world. Using my
+            human-centered design principles, my work focuses on accessibility and inclusivity.
+            The teams I work with deliver solutions that recognize and consider underrepresented
+            groups often overlooked by societal systems.
+          </p>
+          <p>
+            I love crafting user-centered solutions for SaaS platforms and enterprise companies
+            in insurance, healthcare, tech, and energy. Whether it's streamlining workflows or
+            boosting usability, I thrive on collaborating with teams, advocating for users, and
+            leading design from idea to launch. My secret sauce? A mix of data-driven strategies,
+            accessibility, and a passion for creating designs that truly make an impact!
+          </p>
+        </section>
+
+        <section class="about-section" aria-labelledby="experience-heading">
+          <p class="index mono">02 / EXPERIENCE</p>
+          <h2 id="experience-heading">My Design Journey</h2>
+          <div class="journey">
+            {
+              jobs.map((job) => (
+                <article class={`journey-card journey-${job.tone}`}>
+                  <div class="journey-meta">
+                    <p class="index mono">{job.index}</p>
+                    <p class="journey-dates mono">{job.dates}</p>
+                  </div>
+                  <div class="journey-copy">
+                    <h3>{job.title}</h3>
+                    <p>{job.copy}</p>
+                  </div>
+                </article>
+              ))
+            }
+          </div>
+        </section>
+
+        <section class="about-section" aria-labelledby="art-heading">
+          <p class="index mono">03 / OFF THE CLOCK</p>
+          <h2 id="art-heading">Aside from designing...</h2>
+          <div class="art-grid">
+            <figure>
+              <img src="/about/art-dragon.jpg" alt="Painting of a dragon flying through a night landscape" />
+            </figure>
+            <figure>
+              <img src="/about/art-bunny.jpg" alt="Painting of a bunny sitting on a pile of yarn" />
+            </figure>
+            <figure>
+              <img src="/about/art-studio.jpg" alt="Dragon painting on a canvas in Lilli's studio" />
+            </figure>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+</BaseLayout>

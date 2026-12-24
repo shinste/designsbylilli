@@ -1,0 +1,22 @@
+---
+interface Props {
+  current?: "home" | "work" | "about";
+}
+
+const { current = "home" } = Astro.props;
+const resume =
+  "https://www.designsbylilli.com/_files/ugd/65d841_eb7a03dc247f4c4eaaefcbf4f60856cc.pdf";
+---
+
+<nav class="portfolio-nav" aria-label="Portfolio">
+  <div class="nav-row">
+    <p class="archive-label mono">DESIGN ARCHIVE / VOL. 01</p>
+    <div class="nav mono">
+      <a href="/" aria-current={current === "home" ? "page" : undefined}>HOME</a>
+      <a href="/" aria-current={current === "work" ? "page" : undefined}>WORK</a>
+      <a href="/about" aria-current={current === "about" ? "page" : undefined}>ABOUT</a>
+      <a href={resume} target="_blank" rel="noreferrer">RESUME</a>
+    </div>
+  </div>
+  <div class="nav-divider"></div>
+</nav>

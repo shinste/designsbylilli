@@ -1,0 +1,108 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import DesignerRail from "../components/layout/DesignerRail.astro";
+import PortfolioNav from "../components/navigation/PortfolioNav.astro";
+---
+
+<BaseLayout>
+  <div class="landing-bg" aria-hidden="true">
+    <img src="/landing/bg.png" alt="" />
+  </div>
+  <div class="landing-bg-wash" aria-hidden="true"></div>
+
+  <div class="site-page">
+    <PortfolioNav current="home" />
+
+    <div class="landing">
+      <DesignerRail />
+
+      <main class="panel">
+        <header class="work-intro">
+          <h1>Field notes</h1>
+          <p>Four projects in travel, security, science, and insurance.</p>
+        </header>
+
+        <section class="stack" aria-label="Selected work">
+          <article class="hp-card">
+            <div class="hp-copy">
+              <div class="hp-meta">
+                <p class="soon-badge mono">
+                  <img src="/landing/status-indicator.svg" alt="" width="6" height="6" />
+                  COMING SOON
+                </p>
+                <p class="hp-note">/  close look at my design work at HP</p>
+              </div>
+              <h2>HP AI Setup & Onboarding</h2>
+            </div>
+            <img
+              class="hp-orbit"
+              src="/landing/hp-orbit.svg"
+              alt=""
+              width="174"
+              height="120"
+            />
+          </article>
+
+          <div class="project-sections">
+            <article class="featured-card">
+              <div class="featured-media">
+                <img src="/landing/cisco.png" alt="Cisco Meraki security console on a laptop" />
+              </div>
+              <div class="featured-copy">
+                <p class="index mono">01 / CYBER SECURITY</p>
+                <h2>Cisco Meraki&nbsp;&nbsp;·&nbsp;&nbsp;A clearer security console</h2>
+                <p>Designing a new system for security administrators.</p>
+              </div>
+            </article>
+
+            <div class="records">
+              <article class="record record-expedia">
+                <div class="record-copy">
+                  <p class="index mono">02</p>
+                  <div>
+                    <h2>Expedia   /   TRAVEL</h2>
+                    <p>Trip planning made to be easier to share and personalize.</p>
+                  </div>
+                </div>
+                <div class="record-media">
+                  <img src="/landing/expedia.png" alt="Expedia trip planning screens on phones" />
+                </div>
+              </article>
+
+              <article class="record record-genemod">
+                <div class="record-copy">
+                  <p class="index mono">03</p>
+                  <div>
+                    <h2>Genemod   /   BIOTECH</h2>
+                    <p>A shared space for scientists to record lab data.</p>
+                  </div>
+                </div>
+                <div class="record-media">
+                  <img src="/landing/genemod.png" alt="Genemod lab notebook on a laptop and phone" />
+                </div>
+              </article>
+
+              <article class="record record-geico">
+                <div class="record-copy">
+                  <p class="index mono">04</p>
+                  <div>
+                    <h2>GEICO   /   INSURANCE</h2>
+                    <p>Introducing drivers to telematics.</p>
+                  </div>
+                </div>
+                <div class="record-media">
+                  <img src="/landing/geico.png" alt="GEICO Try Before You Buy screen beside the GEICO gecko" />
+                </div>
+              </article>
+            </div>
+          </div>
+
+          <footer class="archive-footer mono">
+            <p class="end">END OF INDEX</p>
+            <a class="back-to-top" href="#top">BACK TO TOP&nbsp;&nbsp;↑</a>
+          </footer>
+        </section>
+      </main>
+    </div>
+  </div>
+</BaseLayout>
