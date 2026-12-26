@@ -1,0 +1,319 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import CaseFooter from "../components/layout/CaseFooter.astro";
+import PortfolioNav from "../components/navigation/PortfolioNav.astro";
+---
+
+<BaseLayout
+  title="GEICO Try Before You Buy · Lilli An"
+  description="A product design case study on designing a GEICO trial that lets prospective customers see how their driving could affect their insurance rate before they commit."
+>
+  <div class="landing-bg" aria-hidden="true">
+    <img src="/landing/bg.png" alt="" />
+  </div>
+  <div class="landing-bg-wash" aria-hidden="true"></div>
+
+  <div class="case-page">
+    <PortfolioNav current="work" />
+
+    <main class="case-study">
+      <header class="case-masthead mono">
+        <p>PRODUCT DESIGN / CASE STUDY</p>
+        <p>GEICO&nbsp;&nbsp;/&nbsp;&nbsp;TELEMATICS</p>
+      </header>
+
+      <section class="case-hero case-hero-geico" aria-labelledby="geico-title">
+        <div class="case-hero-copy">
+          <p class="mono">GEICO&nbsp;&nbsp;/&nbsp;&nbsp;TRY BEFORE YOU BUY</p>
+          <h1 id="geico-title">Trial based insurance before you buy</h1>
+          <p>
+            I designed a trial that lets prospective GEICO customers see how their driving could
+            affect their insurance rate before they commit.
+          </p>
+          <p class="mono case-hero-outcome">OUTCOME&nbsp;&nbsp;/&nbsp;&nbsp;DELIVERED AND SHIPPED FOR DEVELOPMENT</p>
+        </div>
+        <div class="case-hero-media case-hero-gecko">
+          <img
+            src="/cases/geico/hero.png"
+            alt="GEICO gecko beside a phone showing the Try Before You Buy welcome screen"
+          />
+        </div>
+      </section>
+
+      <section class="case-meta case-meta-geico" aria-label="Project details">
+        <article>
+          <p class="mono">MY CONTRIBUTION</p>
+          <p>Research, design, and prototyping</p>
+        </article>
+        <article>
+          <p class="mono">TEAM</p>
+          <p>GEICO · Telematics</p>
+        </article>
+        <article>
+          <p class="mono">ROLE & TIMELINE</p>
+          <p>UX Design Intern · Summer 2023</p>
+        </article>
+      </section>
+
+      <section class="case-section" aria-labelledby="geico-summary">
+        <p class="index mono">00&nbsp;&nbsp;/&nbsp;&nbsp;EXECUTIVE SUMMARY</p>
+        <h2 id="geico-summary">Mission: Make the rate easier to understand</h2>
+
+        <div class="case-split case-split-summary">
+          <article class="case-card case-card-ice">
+            <p class="case-label">Executive Summary</p>
+            <h3 class="case-serif">Show drivers how their habits could shape their rate.</h3>
+            <p>
+              GEICO’s DriveEasy already used driving habits to personalize rates. Try Before You
+              Buy explored a no-commitment version for prospective customers.
+            </p>
+          </article>
+
+          <div class="case-problem">
+            <h3>What drivers needed to know</h3>
+            <div class="challenge-grid">
+              <article class="need-card">
+                <h4>What gets tracked?</h4>
+                <p>Understand how braking, cornering, and phone handling factor into telematics.</p>
+              </article>
+              <article class="need-card">
+                <h4>What might I pay?</h4>
+                <p>See an estimated rate based on driving habits.</p>
+              </article>
+              <article class="need-card">
+                <h4>Do I have to buy?</h4>
+                <p>Try the experience first and decide whether to buy afterward.</p>
+              </article>
+            </div>
+          </div>
+        </div>
+
+        <div class="problem-bar">
+          <p class="mono">DESIGN PROBLEM</p>
+          <p>
+            How might we help prospective customers understand telematics, try it with
+            confidence, and decide for themselves whether to buy?
+          </p>
+        </div>
+      </section>
+
+      <section class="case-section" aria-labelledby="geico-research">
+        <p class="index mono">01&nbsp;&nbsp;/&nbsp;&nbsp;RESEARCH & DISCOVERY</p>
+        <h2 id="geico-research">What makes a trial worth trying?</h2>
+        <div class="case-research">
+          <article class="case-card case-card-ice">
+            <h3>Compare trial models and talk to stakeholders</h3>
+            <p>
+              I reviewed Amazon Prime Wardrobe, Warby Parker, and Ulta GLAMlab for trial
+              patterns, evaluated insurance competitors against usability heuristics, and
+              interviewed internal stakeholders.
+            </p>
+            <div class="finding-list">
+              <article>
+                <h3>Make the program easy to understand</h3>
+                <p>
+                  The competitive review surfaced clear visual explanations and consistent
+                  interfaces, as well as gaps in instructions, exit options, and support.
+                </p>
+              </article>
+              <article>
+                <h3>Give customers control over their data</h3>
+                <p>
+                  Stakeholders emphasized transparency, clear incentives, and education
+                  alongside customer acquisition and engagement.
+                </p>
+              </article>
+            </div>
+          </article>
+          <figure class="case-figure">
+            <img
+              src="/cases/geico/competitive.png"
+              alt="Competitive research board comparing Allegory, Lemonade, Progressive Snapshot, and Branch"
+            />
+            <figcaption class="mono">ALLEGORY&nbsp;&nbsp;/&nbsp;&nbsp;LEMONADE&nbsp;&nbsp;/&nbsp;&nbsp;PROGRESSIVE&nbsp;&nbsp;/&nbsp;&nbsp;BRANCH</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="case-section" aria-labelledby="geico-strategy">
+        <p class="index mono">02&nbsp;&nbsp;/&nbsp;&nbsp;PRODUCT STRATEGY</p>
+        <h2 id="geico-strategy">Build trust before asking for commitment</h2>
+        <div class="case-strategy">
+          <article class="case-card case-card-ice">
+            <p class="mono">PERSONA&nbsp;&nbsp;/&nbsp;&nbsp;ADELE</p>
+            <h3>Show the value, then let drivers decide</h3>
+            <p>
+              Adele represents a driver who wants an affordable policy that reflects her habits,
+              including occasional road trips and weekends away. Her journey maps how she defines
+              her needs, compares options, evaluates the trial, and decides what to buy.
+            </p>
+            <p>
+              Explain the program and its benefits before sign-up. Ask only for the information
+              needed to get started, make next steps clear, and keep purchase optional.
+            </p>
+          </article>
+          <figure class="case-figure">
+            <img
+              src="/cases/geico/journey.png"
+              alt="Adventurer Adele customer journey across define, compare, evaluate, and select"
+            />
+            <figcaption class="mono">PERSONA JOURNEY&nbsp;&nbsp;/&nbsp;&nbsp;DEFINE → COMPARE → EVALUATE → SELECT</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="case-section" aria-labelledby="geico-solution">
+        <p class="index mono">03&nbsp;&nbsp;/&nbsp;&nbsp;THE SOLUTION</p>
+        <h2 id="geico-solution">From a shared link to an estimated rate</h2>
+        <div class="case-research">
+          <article class="case-card case-card-ice">
+            <h3>An end-to-end trial in the GEICO app</h3>
+            <p>
+              Early sketches explored the entry point, sign-up, and dashboard. The high-fidelity
+              prototype shows how a driver discovers the trial, learns what to expect, creates an
+              account, and sees an estimate without having to purchase.
+            </p>
+          </article>
+          <figure class="case-figure">
+            <img
+              src="/cases/geico/sketches.png"
+              alt="Original low-fidelity sketches of the Try Before You Buy flow"
+            />
+            <figcaption class="mono">ORIGINAL LOW-FIDELITY SKETCHES</figcaption>
+          </figure>
+        </div>
+
+        <div class="solution-grid">
+          <article class="solution-card">
+            <div class="solution-stage">
+              <img src="/cases/geico/share-qr.png" alt="QR code screen and camera scan for sharing the trial in person" />
+            </div>
+            <p class="mono">01&nbsp;&nbsp;/&nbsp;&nbsp;IN-PERSON SHARING</p>
+            <h3>Share by QR code</h3>
+            <p>Let friends or family scan a code to open the trial.</p>
+          </article>
+          <article class="solution-card">
+            <div class="solution-stage">
+              <img src="/cases/geico/share-link.png" alt="Share sheet and text message sending a Try Before You Buy link" />
+            </div>
+            <p class="mono">02&nbsp;&nbsp;/&nbsp;&nbsp;REMOTE SHARING</p>
+            <h3>Send a trial link</h3>
+            <p>Use the share sheet to send a link by text, email, or social media.</p>
+          </article>
+          <article class="solution-card">
+            <div class="solution-stage">
+              <img src="/cases/geico/education.png" alt="Program education screens explaining how Try Before You Buy works" />
+            </div>
+            <p class="mono">03&nbsp;&nbsp;/&nbsp;&nbsp;PROGRAM EDUCATION</p>
+            <h3>Explain the trial up front</h3>
+            <p>Show how telematics works, what the program offers, and which driving habits count.</p>
+          </article>
+          <article class="solution-card">
+            <div class="solution-stage">
+              <img src="/cases/geico/account.png" alt="Account creation screens for email and phone sign-up" />
+            </div>
+            <p class="mono">04&nbsp;&nbsp;/&nbsp;&nbsp;ACCOUNT CREATION</p>
+            <h3>Ask only for what’s needed</h3>
+            <p>Offer email or phone sign-up and account linking without collecting unnecessary data.</p>
+          </article>
+          <article class="solution-card">
+            <div class="solution-stage">
+              <img src="/cases/geico/onboarding.png" alt="Welcome screen listing the next steps before the trial starts" />
+            </div>
+            <p class="mono">05&nbsp;&nbsp;/&nbsp;&nbsp;ONBOARDING</p>
+            <h3>Make the first steps clear</h3>
+            <p>Give drivers a short list of what to do before they start the trial.</p>
+          </article>
+          <article class="solution-card">
+            <div class="solution-stage">
+              <img src="/cases/geico/dashboard.png" alt="Dashboard showing a driving score and estimated monthly savings" />
+            </div>
+            <p class="mono">06&nbsp;&nbsp;/&nbsp;&nbsp;DASHBOARD</p>
+            <h3>Let drivers decide whether to buy</h3>
+            <p>Show driving feedback and an estimated rate. The driver chooses whether to purchase.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="case-section" aria-labelledby="geico-testing">
+        <p class="index mono">04&nbsp;&nbsp;/&nbsp;&nbsp;CONCEPT & USABILITY TESTING</p>
+        <h2 id="geico-testing">What still needed to be tested</h2>
+        <p class="case-lede">
+          The original case study proposes concept and usability testing as next steps. It does
+          not report completed sessions or findings.
+        </p>
+        <div class="next-grid">
+          <article class="case-card case-card-ice">
+            <p class="mono">CONCEPT TESTING</p>
+            <h3>Would drivers want to try it?</h3>
+            <p>
+              Check whether the program fits drivers’ needs, what might stop them from
+              participating, and how willing they are to try it.
+            </p>
+          </article>
+          <article class="case-card case-card-ice">
+            <p class="mono">USABILITY TESTING</p>
+            <h3>Can drivers complete the trial?</h3>
+            <p>
+              Observe where drivers get stuck as they learn how the program works, start the
+              trial, and interpret their rate estimate.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <section class="case-section" aria-labelledby="geico-outcome">
+        <p class="index mono">05&nbsp;&nbsp;/&nbsp;&nbsp;OUTCOME & NEXT STEPS</p>
+        <h2 id="geico-outcome">A prototype ready for customer feedback</h2>
+        <div class="outcome-grid">
+          <article class="case-card case-card-navy">
+            <p class="mono">PROJECT OUTCOME</p>
+            <h3>Low- and high-fidelity prototypes</h3>
+            <p>
+              I led the research and built prototypes for the trial experience, from finding it
+              to deciding whether to buy. No launch results or measured engagement gains are
+              documented.
+            </p>
+          </article>
+          <article class="case-card case-card-ice">
+            <p class="mono">WHAT I LEARNED</p>
+            <h3>Use the team’s design process</h3>
+            <p>
+              I learned to make better use of existing resources, carry a project from research
+              through prototyping, and work within GEICO’s design procedures.
+            </p>
+          </article>
+        </div>
+
+        <article class="case-card case-card-white">
+          <p class="mono">WHAT COMES NEXT</p>
+          <h3>Interview more stakeholders, then validate with drivers</h3>
+          <p>
+            Speak with stakeholders beyond Telematics for more context, run concept testing to
+            assess interest and concerns, then use usability testing to find obstacles in the
+            trial flow.
+          </p>
+        </article>
+      </section>
+
+      <CaseFooter
+        projects={[
+          {
+            href: "/ciscomeraki",
+            index: "01 / CYBER SECURITY",
+            title: "Cisco Meraki",
+            copy: "Designing a new system for security administrators.",
+            tone: "cisco",
+          },
+          {
+            href: "/expedia",
+            index: "02 / TRAVEL",
+            title: "Expedia",
+            copy: "Trip planning made to be easier to share and personalize.",
+            tone: "expedia",
+          },
+        ]}
+      />
+    </main>
+  </div>
+</BaseLayout>

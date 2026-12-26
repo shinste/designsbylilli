@@ -1,0 +1,358 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import CaseFooter from "../components/layout/CaseFooter.astro";
+import PortfolioNav from "../components/navigation/PortfolioNav.astro";
+---
+
+<BaseLayout
+  title="Genemod Lab Inventory · Lilli An"
+  description="A product design case study on redesigning Genemod inventory workflows for storage setup, stock tracking, and contextual menus."
+>
+  <div class="landing-bg" aria-hidden="true">
+    <img src="/landing/bg.png" alt="" />
+  </div>
+  <div class="landing-bg-wash" aria-hidden="true"></div>
+
+  <div class="case-page">
+    <PortfolioNav current="work" />
+
+    <main class="case-study">
+      <header class="case-masthead mono">
+        <p>PRODUCT DESIGN / CASE STUDY</p>
+        <p>GENEMOD&nbsp;&nbsp;/&nbsp;&nbsp;LAB INVENTORY</p>
+      </header>
+
+      <section class="case-hero case-hero-genemod" aria-labelledby="genemod-title">
+        <div class="case-hero-copy">
+          <p class="mono">GENEMOD&nbsp;&nbsp;/&nbsp;&nbsp;WEB PLATFORM</p>
+          <h1 id="genemod-title">Make lab inventory easier to manage</h1>
+          <p>
+            I redesigned three inventory workflows with a focus on usability and accessibility:
+            storage setup, stock tracking, and contextual menus.
+          </p>
+          <p class="mono case-hero-outcome">OUTCOME&nbsp;&nbsp;/&nbsp;&nbsp;THREE REDESIGNED WORKFLOWS</p>
+        </div>
+        <div class="case-hero-media case-hero-devices">
+          <img
+            src="/cases/genemod/hero.png"
+            alt="Genemod inventory screens on a laptop and phone"
+          />
+        </div>
+      </section>
+
+      <section class="case-meta case-meta-genemod" aria-label="Project details">
+        <article>
+          <p class="mono">MY CONTRIBUTION</p>
+          <p>UX Design and workflow redesign</p>
+        </article>
+        <article>
+          <p class="mono">TEAM</p>
+          <p>Design and Engineering</p>
+        </article>
+        <article>
+          <p class="mono">TIMELINE</p>
+          <p>UX Design Intern · Fall 2022</p>
+        </article>
+      </section>
+
+      <section class="case-section" aria-labelledby="genemod-summary">
+        <p class="index mono">00&nbsp;&nbsp;/&nbsp;&nbsp;EXECUTIVE SUMMARY</p>
+        <h2 id="genemod-summary">Mission: Make inventory tasks easier to complete</h2>
+
+        <div class="case-split case-split-summary">
+          <article class="case-card case-card-lilac">
+            <p class="case-label">Executive Summary</p>
+            <h3 class="case-serif">Help lab teams stay oriented as they organize and track inventory.</h3>
+            <p>
+              Users lost their place during setup, found it confusing to add tracked items, and
+              faced menus whose order varied across the platform.
+            </p>
+          </article>
+
+          <div class="case-problem">
+            <h3>Three workflows in scope</h3>
+            <div class="challenge-grid">
+              <article class="need-card">
+                <h4>Storage setup</h4>
+                <p>Create and edit racks, boxes, and categories without losing your place.</p>
+              </article>
+              <article class="need-card">
+                <h4>Stock Tracker</h4>
+                <p>Add an item and confirm it was tracked.</p>
+              </article>
+              <article class="need-card">
+                <h4>Contextual menus</h4>
+                <p>Find the same actions in predictable places.</p>
+              </article>
+            </div>
+          </div>
+        </div>
+
+        <div class="problem-bar">
+          <p class="mono">DESIGN PROBLEM</p>
+          <p>
+            How might we make common inventory tasks easier to understand and complete without
+            sending users away from their work?
+          </p>
+        </div>
+      </section>
+
+      <section class="case-section" aria-labelledby="genemod-research">
+        <p class="index mono">01&nbsp;&nbsp;/&nbsp;&nbsp;RESEARCH & DISCOVERY</p>
+        <h2 id="genemod-research">Where inventory workflows broke down</h2>
+        <div class="case-research">
+          <article class="case-card case-card-lilac">
+            <h3>User walkthroughs and team brainstorming</h3>
+            <p>
+              Walkthroughs showed where users stopped or took a detour. Brainstorming surfaced
+              ways to explain the workflow and preview what users were creating.
+            </p>
+            <div class="finding-list">
+              <article>
+                <h3>Setup stopped after rack creation</h3>
+                <p>
+                  Some users left for another page instead of continuing through the full
+                  workflow.
+                </p>
+              </article>
+              <article>
+                <h3>Editing was easy to miss</h3>
+                <p>
+                  Users sometimes deleted and recreated a rack or box instead of editing it.
+                </p>
+              </article>
+              <article>
+                <h3>Tracking and menus were hard to scan</h3>
+                <p>
+                  Adding stock took too long, and inconsistent menu order made actions harder to
+                  find.
+                </p>
+              </article>
+            </div>
+          </article>
+          <figure class="case-figure case-figure-pale">
+            <img
+              src="/cases/genemod/brainstorm.png"
+              alt="Team brainstorm sticky notes from Zoe, Tina, and Lilli"
+            />
+            <figcaption class="mono">TEAM BRAINSTORM&nbsp;&nbsp;/&nbsp;&nbsp;GUIDANCE, PREVIEWS, AND VISUAL CUES</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="case-section" aria-labelledby="genemod-strategy">
+        <p class="index mono">02&nbsp;&nbsp;/&nbsp;&nbsp;PRODUCT STRATEGY</p>
+        <h2 id="genemod-strategy">Combine steps and show what comes next</h2>
+        <div class="case-strategy">
+          <article class="case-card case-card-lilac">
+            <p class="mono">PRIORITY MAPPING</p>
+            <div class="finding-list">
+              <article>
+                <h3>High priority: combine related steps</h3>
+                <p>
+                  Explore creating boxes during rack setup and adding items during box setup,
+                  instead of sending users to separate pages.
+                </p>
+              </article>
+              <article>
+                <h3>High feasibility: add previews</h3>
+                <p>
+                  Show racks and boxes visually so users can understand their choice before
+                  moving on.
+                </p>
+              </article>
+              <article>
+                <h3>Make action order predictable</h3>
+                <p>
+                  Group related menu actions, keep their order consistent, and separate Delete
+                  from routine actions.
+                </p>
+              </article>
+            </div>
+          </article>
+          <figure class="case-figure">
+            <img
+              src="/cases/genemod/priority-map.png"
+              alt="Priority versus feasibility map of inventory workflow ideas"
+            />
+            <figcaption class="mono">PRIORITY MAP&nbsp;&nbsp;/&nbsp;&nbsp;PRIORITY VS. FEASIBILITY</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="case-section" aria-labelledby="genemod-solution">
+        <p class="index mono">03&nbsp;&nbsp;/&nbsp;&nbsp;THE SOLUTION</p>
+        <h2 id="genemod-solution">Three workflows, redesigned</h2>
+        <p class="case-lede">
+          The final designs show a more guided storage setup, a clearer stock-tracking flow, and
+          contextual menus organized around related actions.
+        </p>
+
+        <article class="workflow-row">
+          <div class="workflow-copy">
+            <p class="mono">01&nbsp;&nbsp;/&nbsp;&nbsp;STORAGE SETUP</p>
+            <h3>Guide rack and box creation</h3>
+            <p>
+              Explain shelf-item choices with descriptive cards, show a preview during creation,
+              and offer a next step while letting users leave the flow.
+            </p>
+          </div>
+          <div class="workflow-shots">
+            <figure>
+              <img src="/cases/genemod/setup-select.png" alt="New shelf item modal with Rack and Category choices" />
+              <figcaption class="mono">Selection modal</figcaption>
+            </figure>
+            <figure>
+              <img src="/cases/genemod/setup-preview.png" alt="Customize rack modal with dimension choices and a rack preview" />
+              <figcaption class="mono">Rack creation preview</figcaption>
+            </figure>
+            <figure>
+              <img src="/cases/genemod/setup-next.png" alt="Category created modal offering next steps after setup" />
+              <figcaption class="mono">Next step after creation</figcaption>
+            </figure>
+          </div>
+        </article>
+
+        <article class="workflow-row">
+          <div class="workflow-copy">
+            <p class="mono">02&nbsp;&nbsp;/&nbsp;&nbsp;STOCK TRACKER</p>
+            <h3>Clarify how to track an item</h3>
+            <p>
+              Replace the modal with a full-page form, make the tracking level easier to choose,
+              and confirm when the item has been added.
+            </p>
+          </div>
+          <div class="workflow-shots">
+            <figure>
+              <img src="/cases/genemod/track-entry.png" alt="Stock tracker table with a Track new item button" />
+              <figcaption class="mono">“Track new item” entry</figcaption>
+            </figure>
+            <figure>
+              <img src="/cases/genemod/track-level.png" alt="Create stock tracker form with tracking level and box preview" />
+              <figcaption class="mono">Tracking level and box preview</figcaption>
+            </figure>
+            <figure>
+              <img src="/cases/genemod/track-confirm.png" alt="Stock tracker confirmation that an item was added" />
+              <figcaption class="mono">Confirmation after adding stock</figcaption>
+            </figure>
+          </div>
+        </article>
+
+        <article class="workflow-row">
+          <div class="workflow-copy">
+            <p class="mono">03&nbsp;&nbsp;/&nbsp;&nbsp;CONTEXTUAL MENUS</p>
+            <h3>Group actions consistently</h3>
+            <p>
+              Put related actions together, keep Delete separate, and use a Settings submenu for
+              direct access to settings pages.
+            </p>
+          </div>
+          <div class="workflow-shots workflow-shots-menus">
+            <figure>
+              <img src="/cases/genemod/menu-box.png" alt="Box menu with grouped actions and Delete separated" />
+              <figcaption class="mono">Box menu</figcaption>
+            </figure>
+            <figure>
+              <img src="/cases/genemod/menu-item.png" alt="Grouped item actions menu with Delete at the bottom" />
+              <figcaption class="mono">Grouped item actions</figcaption>
+            </figure>
+            <figure>
+              <img src="/cases/genemod/menu-settings.png" alt="Settings submenu with Details, Activity, Analytics, and Preferences" />
+              <figcaption class="mono">Settings submenu</figcaption>
+            </figure>
+          </div>
+        </article>
+      </section>
+
+      <section class="case-section" aria-labelledby="genemod-testing">
+        <p class="index mono">04&nbsp;&nbsp;/&nbsp;&nbsp;EVALUATION & REFINEMENTS</p>
+        <h2 id="genemod-testing">Use evidence to refine the interaction</h2>
+        <div class="case-research">
+          <article class="case-card case-card-lilac">
+            <h3>Walkthroughs and Engineering card sorting</h3>
+            <div class="finding-list">
+              <article>
+                <h3>Walkthroughs exposed the drop-off</h3>
+                <p>
+                  The revised flow offers a next action after creation while keeping an exit
+                  available.
+                </p>
+              </article>
+              <article>
+                <h3>Card sorting informed action groups</h3>
+                <p>
+                  Engineering’s groupings helped organize menu actions and keep Delete apart
+                  from everyday actions.
+                </p>
+              </article>
+            </div>
+            <p>
+              These activities informed the redesign. The original case study does not document
+              a follow-up usability test of the final designs.
+            </p>
+          </article>
+          <figure class="case-figure">
+            <img
+              src="/cases/genemod/card-sort.png"
+              alt="Engineering card sorting boards grouping item and box menu actions"
+            />
+            <figcaption class="mono">CARD SORTING&nbsp;&nbsp;/&nbsp;&nbsp;ACTION GROUPS EXPLORED WITH ENGINEERING</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="case-section" aria-labelledby="genemod-outcome">
+        <p class="index mono">05&nbsp;&nbsp;/&nbsp;&nbsp;OUTCOME & NEXT STEPS</p>
+        <h2 id="genemod-outcome">Three redesigns, with impact still to measure</h2>
+        <div class="outcome-grid">
+          <article class="case-card case-card-navy">
+            <p class="mono">PROJECT OUTCOME</p>
+            <h3>Three redesigned workflows</h3>
+            <p>
+              The work produced final designs for storage setup, Stock Tracker, and contextual
+              menus. The source describes improved engagement but does not give a baseline or
+              measured lift.
+            </p>
+          </article>
+          <article class="case-card case-card-lilac">
+            <p class="mono">WHAT I LEARNED</p>
+            <h3>Bring Engineering into research</h3>
+            <p>
+              Company-wide card sorting and priority mapping gave Design and Engineering a
+              shared way to discuss user pain points and prioritize changes.
+            </p>
+          </article>
+        </div>
+
+        <article class="case-card case-card-white">
+          <p class="mono">RECOMMENDED NEXT STEP</p>
+          <h3>Validate the three workflows end to end</h3>
+          <p>
+            Test whether users can finish storage setup, track a new item, and find common
+            actions without help. Compare completion, time on task, and errors with the previous
+            experience.
+          </p>
+        </article>
+      </section>
+
+      <CaseFooter
+        projects={[
+          {
+            href: "/ciscomeraki",
+            index: "01 / CYBER SECURITY",
+            title: "Cisco Meraki",
+            copy: "Designing a new system for security administrators.",
+            tone: "cisco",
+          },
+          {
+            href: "/expedia",
+            index: "02 / TRAVEL",
+            title: "Expedia",
+            copy: "Trip planning made to be easier to share and personalize.",
+            tone: "expedia",
+          },
+        ]}
+      />
+    </main>
+  </div>
+</BaseLayout>

@@ -1,0 +1,315 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import CaseFooter from "../components/layout/CaseFooter.astro";
+import PortfolioNav from "../components/navigation/PortfolioNav.astro";
+---
+
+<BaseLayout
+  title="Expedia Trips · Lilli An"
+  description="A product design case study on redesigning Expedia Trips so small groups could compare options, agree on a plan, and keep that plan in one place."
+>
+  <div class="landing-bg" aria-hidden="true">
+    <img src="/landing/bg.png" alt="" />
+  </div>
+  <div class="landing-bg-wash" aria-hidden="true"></div>
+
+  <div class="case-page">
+    <PortfolioNav current="work" />
+
+    <main class="case-study">
+      <header class="case-masthead mono">
+        <p>PRODUCT DESIGN / CASE STUDY</p>
+        <p>EXPEDIA GROUP&nbsp;&nbsp;/&nbsp;&nbsp;2024</p>
+      </header>
+
+      <section class="case-hero case-hero-expedia" aria-labelledby="expedia-title">
+        <div class="case-hero-copy">
+          <p class="mono">EXPEDIA&nbsp;&nbsp;/&nbsp;&nbsp;MOBILE APP</p>
+          <h1 id="expedia-title">Group trips should feel like an adventure</h1>
+          <p>
+            I helped redesign Expedia Trips so small groups could compare options, agree on a
+            plan, and keep that plan in one place.
+          </p>
+          <p class="mono case-hero-outcome">OUTCOME&nbsp;&nbsp;/&nbsp;&nbsp;USABILITY-TESTED PROTOTYPE</p>
+        </div>
+        <div class="case-hero-media case-hero-phones" aria-hidden="true">
+          <img class="phone-left" src="/cases/expedia/compare-list.png" alt="" />
+          <img class="phone-center" src="/cases/expedia/organize.png" alt="" />
+          <img class="phone-right" src="/cases/expedia/compare-chart.png" alt="" />
+        </div>
+      </section>
+
+      <section class="case-meta" aria-label="Project details">
+        <article>
+          <p class="mono">MY CONTRIBUTION</p>
+          <p>Product design and concept development</p>
+        </article>
+        <article>
+          <p class="mono">TEAM</p>
+          <p>Designer, researcher, and product manager</p>
+        </article>
+        <article>
+          <p class="mono">TIMELINE</p>
+          <p>January – June 2024 · 6 months</p>
+        </article>
+      </section>
+
+      <section class="case-section" aria-labelledby="expedia-summary">
+        <p class="index mono">00&nbsp;&nbsp;/&nbsp;&nbsp;EXECUTIVE SUMMARY</p>
+        <h2 id="expedia-summary">Mission: Group travel made easier</h2>
+
+        <div class="case-split case-split-summary">
+          <article class="case-card case-card-lavender">
+            <p class="case-label">Executive Summary</p>
+            <h3 class="case-serif">Group travel is exciting. Planning it shouldn’t be complicated.</h3>
+            <p>
+              Planning a trip with multiple people often means juggling different preferences,
+              schedules, budgets, and opinions across disconnected platforms. Our research
+              explored how Expedia could simplify this experience by bringing group coordination,
+              destination discovery, and personalized travel support into one cohesive experience.
+            </p>
+          </article>
+
+          <div class="case-problem">
+            <p class="case-label">The Problem</p>
+            <h3 class="case-serif">Planning a trip together shouldn’t require five different apps.</h3>
+            <p>Travelers face three key challenges:</p>
+            <div class="challenge-grid">
+              <article class="challenge-card challenge-plan">
+                <span class="challenge-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7">
+                    <circle cx="9" cy="8" r="2.4"></circle>
+                    <circle cx="15.5" cy="8.5" r="2"></circle>
+                    <path d="M4.8 17.2c.6-2.4 2.3-3.6 4.2-3.6s3.6 1.2 4.2 3.6"></path>
+                    <path d="M13.4 13.8c1.5.2 2.8 1.2 3.4 3.2"></path>
+                  </svg>
+                </span>
+                <h4>Fragmented group planning</h4>
+                <p>Coordinating preferences, schedules, and budgets is difficult.</p>
+              </article>
+              <article class="challenge-card challenge-discover">
+                <span class="challenge-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7">
+                    <circle cx="11" cy="11" r="5.2"></circle>
+                    <path d="M15.2 15.2 19 19"></path>
+                  </svg>
+                </span>
+                <h4>Overwhelming destination discovery</h4>
+                <p>Too many options make it hard to find the right trip.</p>
+              </article>
+              <article class="challenge-card challenge-support">
+                <span class="challenge-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7">
+                    <rect x="5" y="6" width="14" height="13" rx="2"></rect>
+                    <path d="M8 4.8v2.6M16 4.8v2.6M5 10h14"></path>
+                  </svg>
+                </span>
+                <h4>Limited post-booking support</h4>
+                <p>Travelers need ongoing guidance throughout their trip.</p>
+              </article>
+            </div>
+          </div>
+        </div>
+
+        <div class="case-notes">
+          <p>
+            Expedia Trips already gathered bookings, itineraries, and check-in details. But
+            before anyone booked, groups still had to agree on dates, budgets, and preferences.
+          </p>
+          <p>
+            The product goal was to make Trips useful before booking and give travelers a reason
+            to return as their plans changed.
+          </p>
+        </div>
+      </section>
+
+      <section class="case-section" aria-labelledby="expedia-research">
+        <p class="index mono">01&nbsp;&nbsp;/&nbsp;&nbsp;RESEARCH & DISCOVERY</p>
+        <h2 id="expedia-research">How small groups make trip decisions</h2>
+        <div class="case-research">
+          <div>
+            <h3>What the research surfaced</h3>
+            <p>
+              Methods: Expedia reports, surveys, and interviews. The research pointed to mobile
+              planning for groups often made up of 3–4 travelers.
+            </p>
+            <ul class="insight-list">
+              <li class="insight-yellow">Shared docs made coordination harder.</li>
+              <li class="insight-blue">Too many options made it hard to see what mattered to each person.</li>
+              <li class="insight-green">After booking, the help available didn’t always match the stage of the trip.</li>
+            </ul>
+          </div>
+          <figure class="case-figure">
+            <img
+              src="/cases/expedia/research.png"
+              alt="Discovery synthesis board with survey charts, affinity notes, key findings, pain points, and recommendations"
+            />
+            <figcaption class="mono">DISCOVERY SYNTHESIS&nbsp;&nbsp;/&nbsp;&nbsp;SAMPLE SIZE NOT DOCUMENTED</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="case-section" aria-labelledby="expedia-strategy">
+        <p class="index mono">02&nbsp;&nbsp;/&nbsp;&nbsp;PRODUCT STRATEGY</p>
+        <h2 id="expedia-strategy">Start with getting the group to agree</h2>
+        <div class="case-strategy">
+          <article class="case-card case-card-lime">
+            <p class="mono">DESIGN QUESTION</p>
+            <h3>How might we make planning together easier and give travelers timely support after booking?</h3>
+          </article>
+          <article class="case-card case-card-lavender">
+            <p class="mono">PRIORITY & TRADE-OFFS</p>
+            <p>
+              We focused the prototype on group coordination before booking. Destination
+              discovery and post-booking guidance stayed outside the main scope. Keeping chat
+              with the trip raised questions about permissions, notifications, and whether
+              invitees would use it.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <section class="case-section" aria-labelledby="expedia-solution">
+        <p class="index mono">03&nbsp;&nbsp;/&nbsp;&nbsp;THE SOLUTION</p>
+        <h2 id="expedia-solution">Bring the group into one trip</h2>
+        <p class="case-lede">
+          I helped translate the research into three ways to make group decisions inside Trips.
+          These screens show the original mid-fidelity prototype.
+        </p>
+        <div class="solution-grid">
+          <article class="solution-card">
+            <p class="mono">01&nbsp;&nbsp;/&nbsp;&nbsp;ORGANIZE</p>
+            <h3>A shared trip</h3>
+            <div class="solution-stage">
+              <img src="/cases/expedia/organize.png" alt="Shared trip itinerary screen with map, booking categories, and day-by-day plan" />
+            </div>
+            <p>Plans lived in separate docs. One shared itinerary gave everyone the same plan to refer to.</p>
+          </article>
+          <article class="solution-card">
+            <p class="mono">02&nbsp;&nbsp;/&nbsp;&nbsp;COMPARE</p>
+            <h3>Side-by-side options</h3>
+            <div class="solution-stage solution-stage-pair">
+              <img src="/cases/expedia/compare-list.png" alt="Saved flights and stays listed for a group trip" />
+              <img src="/cases/expedia/compare-chart.png" alt="Side-by-side hotel comparison chart" />
+            </div>
+            <p>Long lists hid key differences. Putting options side by side made price and timing easier to compare.</p>
+          </article>
+          <article class="solution-card">
+            <p class="mono">03&nbsp;&nbsp;/&nbsp;&nbsp;COORDINATE</p>
+            <h3>In-app messaging</h3>
+            <div class="solution-stage">
+              <img src="/cases/expedia/chat.png" alt="In-app trip chat with messages from Katie and Sofia" />
+            </div>
+            <p>Keeping chat with the trip tied the discussion to the plan. Sharing preferences and voting were also proposed.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="case-section" aria-labelledby="expedia-testing">
+        <p class="index mono">04&nbsp;&nbsp;/&nbsp;&nbsp;USABILITY TESTING</p>
+        <h2 id="expedia-testing">Where the prototype fell short</h2>
+        <p class="case-lede">
+          Mid-fidelity usability testing surfaced three problems. The participant count and any
+          subsequent design changes or retest results aren’t documented. These are proposed responses.
+        </p>
+        <div class="case-research">
+          <div class="finding-list">
+            <article>
+              <h3>Flight options were hard to scan</h3>
+              <p>Proposed: Align price, departure and arrival times, and stops across options.</p>
+            </article>
+            <article>
+              <h3>The conversation was hard to find</h3>
+              <p>Proposed: Give invitees a clear entry point to the conversation and an obvious next action.</p>
+            </article>
+            <article>
+              <h3>Trip details lacked practical context</h3>
+              <p>Proposed: Test where maps, weather, and transport fit without crowding the itinerary.</p>
+            </article>
+          </div>
+          <figure class="case-figure">
+            <img
+              src="/cases/expedia/testing.png"
+              alt="Usability test synthesis board grouping design recommendations by trip planning theme"
+            />
+            <figcaption class="mono">SOURCE: USABILITY TEST SYNTHESIS</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="case-section" aria-labelledby="expedia-outcome">
+        <p class="index mono">05&nbsp;&nbsp;/&nbsp;&nbsp;OUTCOME & NEXT STEPS</p>
+        <h2 id="expedia-outcome">A prototype to test, not a measured launch</h2>
+        <div class="outcome-grid">
+          <article class="case-card case-card-navy">
+            <p class="mono">PROJECT OUTCOME</p>
+            <h3>A testable prototype in under two weeks</h3>
+            <p>
+              The work turned group planning into a testable product direction and surfaced what
+              to fix first. Launch and engagement lift weren’t documented.
+            </p>
+          </article>
+          <article class="case-card case-card-white">
+            <p class="mono">HOW I’D MEASURE IMPACT</p>
+            <p><strong>Adoption</strong></p>
+            <ul>
+              <li>Share of group trips with 2+ active members in 7 days.</li>
+            </ul>
+            <p><strong>Usability</strong></p>
+            <ul>
+              <li>Task completion and time to agree.</li>
+            </ul>
+            <p><strong>Guardrails</strong></p>
+            <ul>
+              <li>Failed invites and notification opt-outs.</li>
+            </ul>
+            <p><strong>Set a baseline before choosing targets.</strong></p>
+          </article>
+        </div>
+
+        <div class="learned-block">
+          <p class="mono">WHAT I LEARNED</p>
+          <h3>Design for agreement, not just organization</h3>
+          <p>
+            A shared itinerary makes the plan visible. The real test is whether travelers with
+            different budgets, schedules, and preferences can agree. I’d test that from both the
+            organizer’s and invitee’s perspective.
+          </p>
+        </div>
+
+        <div class="next-block">
+          <p class="mono">NEXT STEPS</p>
+          <div class="next-grid">
+            <article class="case-card case-card-lavender">
+              <p class="mono">VALIDATE THE FULL JOURNEY</p>
+              <p>Test invite → compare → agree with real groups. Include declined invites, mismatched budgets, and changes after a decision.</p>
+            </article>
+            <article class="case-card case-card-lavender">
+              <p class="mono">PARTNER ON IMPLEMENTATION</p>
+              <p>Review permissions and notification behavior with product and engineering. Check screen-reader order, text scaling, and touch targets.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <CaseFooter
+        projects={[
+          {
+            href: "/ciscomeraki",
+            index: "01 / CYBER SECURITY",
+            title: "Cisco Meraki",
+            copy: "Designing a new system for security administrators.",
+            tone: "cisco",
+          },
+          {
+            href: "/genemod",
+            index: "03 / BIOTECH",
+            title: "Genemod",
+            copy: "A shared space for scientists to record lab data.",
+            tone: "genemod",
+          },
+        ]}
+      />
+    </main>
+  </div>
+</BaseLayout>

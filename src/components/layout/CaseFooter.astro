@@ -1,0 +1,41 @@
+---
+interface ProjectLink {
+  href: string;
+  index: string;
+  title: string;
+  copy: string;
+  tone: "cisco" | "expedia" | "genemod" | "geico";
+}
+
+interface Props {
+  projects: ProjectLink[];
+}
+
+const { projects } = Astro.props;
+---
+
+<footer class="case-end">
+  <div class="archive-footer mono">
+    <p class="end">END OF INDEX</p>
+    <a class="back-to-top" href="#top">BACK TO TOP&nbsp;&nbsp;↑</a>
+  </div>
+
+  <section class="more-projects" aria-labelledby="more-projects-heading">
+    <div class="more-projects-head">
+      <h2 id="more-projects-heading">More projects</h2>
+      <a class="mono" href="/">←&nbsp;&nbsp;ALL PROJECTS</a>
+    </div>
+    <div class="more-projects-grid">
+      {
+        projects.map((project) => (
+          <a class={`more-card more-${project.tone}`} href={project.href}>
+            <p class="index mono">{project.index}</p>
+            <h3>{project.title}</h3>
+            <p>{project.copy}</p>
+            <span class="mono">READ CASE STUDY&nbsp;&nbsp;→</span>
+          </a>
+        ))
+      }
+    </div>
+  </section>
+</footer>

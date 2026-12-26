@@ -1,0 +1,328 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import CaseFooter from "../components/layout/CaseFooter.astro";
+import PortfolioNav from "../components/navigation/PortfolioNav.astro";
+---
+
+<BaseLayout
+  title="Cisco Meraki Security Center · Lilli An"
+  description="A product design case study on redesigning Cisco Meraki Security Center so administrators could see and respond to security events across their organization."
+>
+  <div class="landing-bg" aria-hidden="true">
+    <img src="/landing/bg.png" alt="" />
+  </div>
+  <div class="landing-bg-wash" aria-hidden="true"></div>
+
+  <div class="case-page">
+    <PortfolioNav current="work" />
+
+    <main class="case-study">
+      <header class="case-masthead mono">
+        <p>PRODUCT DESIGN / CASE STUDY</p>
+        <p>CISCO MERAKI&nbsp;&nbsp;/&nbsp;&nbsp;01</p>
+      </header>
+
+      <section class="case-hero case-hero-cisco" aria-labelledby="cisco-title">
+        <div class="case-hero-copy">
+          <p class="mono">CISCO MERAKI&nbsp;&nbsp;/&nbsp;&nbsp;SECURITY CENTER 2.0</p>
+          <h1 id="cisco-title">One place to investigate security threats</h1>
+          <p>
+            I helped redesign Security Center so administrators could see and respond to security
+            events across their organization.
+          </p>
+          <p class="mono case-hero-outcome">OUTCOME&nbsp;&nbsp;/&nbsp;&nbsp;DELIVERED AND SHIPPED FOR DEVELOPMENT</p>
+        </div>
+        <div class="case-hero-media case-hero-console">
+          <img
+            src="/cases/cisco/hero.png"
+            alt="Security Center events table with a Malware Alert details drawer open"
+          />
+        </div>
+      </section>
+
+      <section class="case-meta case-meta-cisco" aria-label="Project details">
+        <article>
+          <p class="mono">MY CONTRIBUTION</p>
+          <p>Research, design, and prototyping</p>
+        </article>
+        <article>
+          <p class="mono">TEAM</p>
+          <p>Cisco Meraki · MX Security</p>
+        </article>
+        <article>
+          <p class="mono">TIMELINE</p>
+          <p>Product Designer · Nov 2024 - Apr 2025</p>
+        </article>
+      </section>
+
+      <section class="case-section" aria-labelledby="cisco-summary">
+        <p class="index mono">00&nbsp;&nbsp;/&nbsp;&nbsp;EXECUTIVE SUMMARY</p>
+        <h2 id="cisco-summary">Mission: Make Security Center the source of truth</h2>
+
+        <div class="case-split case-split-summary">
+          <article class="case-card case-card-mint">
+            <p class="case-label">Executive Summary</p>
+            <h3 class="case-serif">A central place to view and respond to security events.</h3>
+            <p>
+              I led research, collaborated with cross-functional teams, and built low- and
+              high-fidelity prototypes for Security Center 2.0.
+            </p>
+          </article>
+
+          <div class="case-problem">
+            <h3>What security specialists needed</h3>
+            <div class="challenge-grid">
+              <article class="need-card">
+                <h4>Respond quickly</h4>
+                <p>Act on internal and external security incidents.</p>
+              </article>
+              <article class="need-card">
+                <h4>Work from shared information</h4>
+                <p>Give security admins the same information to plan a response.</p>
+              </article>
+              <article class="need-card">
+                <h4>Find threats in one place</h4>
+                <p>See specific threats at the organization level.</p>
+              </article>
+            </div>
+          </div>
+        </div>
+
+        <div class="problem-bar">
+          <p class="mono">DESIGN PROBLEM</p>
+          <p>
+            How might we empower security specialists to use Security Center as the source of
+            truth to identify and investigate potential threats?
+          </p>
+        </div>
+      </section>
+
+      <section class="case-section" aria-labelledby="cisco-research">
+        <p class="index mono">01&nbsp;&nbsp;/&nbsp;&nbsp;RESEARCH & DISCOVERY</p>
+        <h2 id="cisco-research">What makes an events table useful?</h2>
+        <div class="case-research">
+          <article class="case-card case-card-mint">
+            <h3>User research and competitive analysis</h3>
+            <p>
+              I looked at Cisco Umbrella, Palo Alto Networks, Firewall Management Center, and
+              Fortinet to compare how security tools present and organize event data.
+            </p>
+            <div class="finding-list">
+              <article>
+                <h3>Easy to scan</h3>
+                <p>Accessible information, supporting visuals, and consistent search and filtering made event lists easier to use.</p>
+              </article>
+              <article>
+                <h3>Flexible where it mattered</h3>
+                <p>Competitors offered customizable tables and dashboards.</p>
+              </article>
+              <article>
+                <h3>Friction to avoid</h3>
+                <p>Unclear actions and charts made information harder to find and interpret.</p>
+              </article>
+            </div>
+          </article>
+          <div class="artifact-stack">
+            <figure class="case-figure">
+              <img
+                src="/cases/cisco/process.png"
+                alt="Double Diamond process diagram from Discover through Deliver"
+              />
+              <figcaption class="mono">PROCESS&nbsp;&nbsp;/&nbsp;&nbsp;DISCOVER → DEFINE → DESIGN → DELIVER</figcaption>
+            </figure>
+            <figure class="case-figure">
+              <img
+                src="/cases/cisco/competitive.png"
+                alt="FortiManager Log View competitive analysis board with capability notes"
+              />
+              <figcaption class="mono">COMPETITIVE REVIEW&nbsp;&nbsp;/&nbsp;&nbsp;FORTIMANAGER LOG VIEW</figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <section class="case-section" aria-labelledby="cisco-strategy">
+        <p class="index mono">02&nbsp;&nbsp;/&nbsp;&nbsp;PRODUCT STRATEGY</p>
+        <h2 id="cisco-strategy">Start with the Events investigation workflow</h2>
+        <div class="case-strategy">
+          <article class="case-card case-card-mint">
+            <p class="mono">PHASE ONE&nbsp;&nbsp;/&nbsp;&nbsp;SECURITY CENTER EVENTS</p>
+            <h3>Help administrators go from spotting a threat to understanding it.</h3>
+            <p>
+              The redesign focused on reducing time to resolution as a design goal, simplifying
+              organization-wide search and filtering, and making event details available without
+              leaving the list.
+            </p>
+          </article>
+          <figure class="case-figure">
+            <img
+              src="/cases/cisco/baseline.png"
+              alt="Previous Security Center Events table with limited filters"
+            />
+            <figcaption class="mono">BASELINE&nbsp;&nbsp;/&nbsp;&nbsp;PREVIOUS SECURITY CENTER EVENTS</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="case-section" aria-labelledby="cisco-solution">
+        <p class="index mono">03&nbsp;&nbsp;/&nbsp;&nbsp;THE SOLUTION</p>
+        <h2 id="cisco-solution">Find, filter, and investigate in one place</h2>
+        <p class="case-lede">
+          Early concepts explored three ways to make the Events table work better for security
+          specialists. The screens below show the concepts before refinement.
+        </p>
+        <div class="solution-grid">
+          <article class="solution-card">
+            <div class="solution-stage solution-stage-ui">
+              <img src="/cases/cisco/concept-filter.png" alt="Early filter concept with a date picker over the Events table" />
+            </div>
+            <p class="mono">01&nbsp;&nbsp;/&nbsp;&nbsp;FILTER</p>
+            <h3>Reuse filters</h3>
+            <p>Save frequently used row filters to get back to a useful view faster.</p>
+          </article>
+          <article class="solution-card">
+            <div class="solution-stage solution-stage-ui">
+              <img src="/cases/cisco/concept-search.png" alt="Early search concept with an expanded search and filter card" />
+            </div>
+            <p class="mono">02&nbsp;&nbsp;/&nbsp;&nbsp;SEARCH</p>
+            <h3>Simplify complex workflows</h3>
+            <p>Expand the search field to narrow the events list and find specific threats.</p>
+          </article>
+          <article class="solution-card">
+            <div class="solution-stage solution-stage-ui">
+              <img src="/cases/cisco/concept-investigate.png" alt="Early investigate concept with an IDS Alert details drawer" />
+            </div>
+            <p class="mono">03&nbsp;&nbsp;/&nbsp;&nbsp;INVESTIGATE</p>
+            <h3>Keep details in context</h3>
+            <p>Open an information drawer to review event details without losing the table.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="case-section" aria-labelledby="cisco-testing">
+        <p class="index mono">04&nbsp;&nbsp;/&nbsp;&nbsp;CONCEPT TESTING</p>
+        <h2 id="cisco-testing">What the first concept missed</h2>
+        <div class="testing-split">
+          <article class="case-card case-card-mint">
+            <p>
+              Four internal MX Ninjas from Sales and TSAs reviewed the phase-one design in
+              interviews and concept testing.
+            </p>
+            <div class="finding-list">
+              <article>
+                <h3>2 participants struggled to find the drawer</h3>
+                <p>The side drawer was difficult to navigate to for a quick drill-down.</p>
+              </article>
+              <article>
+                <h3>3 participants wanted saved row filters</h3>
+                <p>They needed a way to return to filters they used often.</p>
+              </article>
+              <article>
+                <h3>4 participants prioritized threat and impact</h3>
+                <p>They wanted those details to be easiest to see.</p>
+              </article>
+            </div>
+          </article>
+          <blockquote class="quote-card">
+            <p class="mono">P2&nbsp;&nbsp;/&nbsp;&nbsp;INTERNAL CONCEPT TEST</p>
+            <p class="case-serif">“I’m 45 minutes in and I just found all the good stuff here in the side drawer.”</p>
+          </blockquote>
+        </div>
+      </section>
+
+      <section class="case-section" aria-labelledby="cisco-outcome">
+        <p class="index mono">05&nbsp;&nbsp;/&nbsp;&nbsp;OUTCOME & NEXT STEPS</p>
+        <h2 id="cisco-outcome">A refined prototype, not a measured launch</h2>
+        <p class="case-lede">
+          The refined design made filters easier to edit and save, improved access to the
+          information drawer, and let administrators customize the table. The original case
+          study does not report launch results or measured changes in resolution time.
+        </p>
+
+        <div class="refine-grid">
+          <article class="solution-card">
+            <div class="solution-stage solution-stage-ui">
+              <img src="/cases/cisco/refine-pills.png" alt="Refined Security Center table with filter pills above the events list" />
+            </div>
+            <p class="mono">REFINEMENT&nbsp;&nbsp;/&nbsp;&nbsp;01</p>
+            <h3>Filter pills</h3>
+            <p>Quickly select and edit table filters.</p>
+          </article>
+          <article class="solution-card">
+            <div class="solution-stage solution-stage-ui">
+              <img src="/cases/cisco/refine-tooltips.png" alt="Filter tooltip showing the details behind a selected filter" />
+            </div>
+            <p class="mono">REFINEMENT&nbsp;&nbsp;/&nbsp;&nbsp;02</p>
+            <h3>Filter tooltips</h3>
+            <p>See what a filter means without leaving the table.</p>
+          </article>
+          <article class="solution-card">
+            <div class="solution-stage solution-stage-ui">
+              <img src="/cases/cisco/refine-drawer.png" alt="Refined information drawer highlighting the selected event row" />
+            </div>
+            <p class="mono">REFINEMENT&nbsp;&nbsp;/&nbsp;&nbsp;03</p>
+            <h3>Information drawer</h3>
+            <p>Highlight the selected row and reorganize details in the drawer.</p>
+          </article>
+        </div>
+
+        <div class="refine-grid refine-grid-pair">
+          <article class="solution-card">
+            <div class="solution-stage solution-stage-ui">
+              <img src="/cases/cisco/refine-save.png" alt="Save Filter modal with applied filters" />
+            </div>
+            <p class="mono">REFINEMENT&nbsp;&nbsp;/&nbsp;&nbsp;04</p>
+            <h3>Save filters</h3>
+            <p>Save row filters in a modal and access them from the search bar.</p>
+          </article>
+          <article class="solution-card">
+            <div class="solution-stage solution-stage-ui">
+              <img src="/cases/cisco/refine-columns.png" alt="Select columns drawer for customizing the Events table" />
+            </div>
+            <p class="mono">REFINEMENT&nbsp;&nbsp;/&nbsp;&nbsp;05</p>
+            <h3>Customizable columns</h3>
+            <p>Choose the information needed to troubleshoot a threat.</p>
+          </article>
+        </div>
+
+        <div class="next-grid">
+          <article class="case-card case-card-mint">
+            <p class="mono">WHAT I LEARNED</p>
+            <h3>Design across teams</h3>
+            <p>
+              Communicate with engineers, PMs, and TMEs; balance team needs with project
+              requirements; and take the lead on timelines.
+            </p>
+          </article>
+          <article class="case-card case-card-white">
+            <p class="mono">WHAT COMES NEXT</p>
+            <h3>Validate with customers</h3>
+            <p>
+              Run external interviews with Meraki customers, use the findings to iterate, and
+              gather project decisions and resources for handoff.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <CaseFooter
+        projects={[
+          {
+            href: "/expedia",
+            index: "02 / TRAVEL",
+            title: "Expedia",
+            copy: "Trip planning made to be easier to share and personalize.",
+            tone: "expedia",
+          },
+          {
+            href: "/genemod",
+            index: "03 / BIOTECH",
+            title: "Genemod",
+            copy: "A shared space for scientists to record lab data.",
+            tone: "genemod",
+          },
+        ]}
+      />
+    </main>
+  </div>
+</BaseLayout>
