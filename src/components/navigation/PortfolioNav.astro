@@ -6,17 +6,81 @@ interface Props {
 const { current = "home" } = Astro.props;
 const resume =
   "https://www.designsbylilli.com/_files/ugd/65d841_eb7a03dc247f4c4eaaefcbf4f60856cc.pdf";
+
+const projects = [
+  { href: "/ciscomeraki", index: "01", title: "Cisco Meraki" },
+  { href: "/expedia", index: "02", title: "Expedia" },
+  { href: "/geico", index: "03", title: "GEICO" },
+  { href: "/genemod", index: "04", title: "Genemod" },
+];
 ---
 
 <nav class="portfolio-nav" aria-label="Portfolio">
-  <div class="nav-row">
-    <p class="archive-label mono">DESIGN ARCHIVE / VOL. 01</p>
-    <div class="nav mono">
-      <a href="/" aria-current={current === "home" ? "page" : undefined}>HOME</a>
-      <a href="/" aria-current={current === "work" ? "page" : undefined}>WORK</a>
-      <a href="/about" aria-current={current === "about" ? "page" : undefined}>ABOUT</a>
-      <a href={resume} target="_blank" rel="noreferrer">RESUME</a>
+  <div class="nav mono">
+    <a href="/" aria-current={current === "home" ? "page" : undefined}>HOME</a>
+    <div class="nav-work">
+      <button
+        type="button"
+        class="nav-work-link"
+        aria-current={current === "work" ? "page" : undefined}
+        aria-haspopup="true"
+        aria-expanded="false"
+        aria-controls="work-project-index"
+      >
+        WORK
+      </button>
+      <div class="work-index" id="work-project-index">
+        <p class="work-index-heading">PROJECT INDEX</p>
+        <div class="work-index-divider"></div>
+        <div class="work-index-menu">
+          {
+            projects.map((project) => (
+              <a href={project.href}>
+                <span>{project.index}</span>
+                <span>{project.title}</span>
+              </a>
+            ))
+          }
+        </div>
+      </div>
     </div>
+    <a href="/about" aria-current={current === "about" ? "page" : undefined}>ABOUT</a>
+    <a href={resume} target="_blank" rel="noreferrer">RESUME</a>
   </div>
-  <div class="nav-divider"></div>
 </nav>
+
+<script>
+  const nav = document.querySelector(".portfolio-nav");
+  const bar = document.querySelector(".nav");
+  const work = document.querySelector(".nav-work");
+  const trigger = work?.querySelector(".nav-work-link");
+
+  const syncNavOpacity = () => {
+    nav?.classList.toggle("is-scrolled", window.scrollY > 0);
+  };
+
+  syncNavOpacity();
+  window.addEventListener("scroll", syncNavOpacity, { passive: true });
+
+  if (work && trigger) {
+    const setOpen = (open: boolean) => {
+      work.classList.toggle("is-open", open);
+      trigger.setAttribute("aria-expanded", open ? "true" : "false");
+    };
+
+    work.addEventListener("pointerenter", () => setOpen(true));
+    bar?.addEventListener("pointerleave", () => setOpen(false));
+    work.addEventListener("focusin", () => setOpen(true));
+    work.addEventListener("focusout", (event) => {
+      if (!bar?.contains(event.relatedTarget as Node | null)) setOpen(false);
+    });
+
+    trigger.addEventListener("click", () => {
+      setOpen(!work.classList.contains("is-open"));
+    });
+
+    document.addEventListener("pointerdown", (event) => {
+      if (!work.contains(event.target as Node | null)) setOpen(false);
+    });
+  }
+</script>

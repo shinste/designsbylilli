@@ -1,4 +1,4 @@
-@import url("https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@1,6..72,500;1,6..72,600&family=Space+Grotesk:wght@400;500;700&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@1,9..144,400&family=IBM+Plex+Mono:wght@400;500;700&family=Newsreader:ital,opsz,wght@1,6..72,500;1,6..72,600&family=Space+Grotesk:wght@400;500;700&display=swap");
 @import "tailwindcss";
 
 @theme {
@@ -27,6 +27,10 @@
     background: #ece7f2;
   }
 
+  body:has(.case-page) {
+    background: #f6f6f8;
+  }
+
   img {
     max-width: none;
   }
@@ -50,6 +54,7 @@
   min-height: 100vh;
   margin-inline: auto;
   padding: 32px;
+  padding-bottom: 136px;
 }
 
 .landing {
@@ -277,7 +282,6 @@
 }
 
 .contact-links a:hover,
-.nav a:hover,
 .back-to-top:hover {
   text-decoration: underline;
   text-underline-offset: 3px;
@@ -312,57 +316,162 @@
 }
 
 .portfolio-nav {
+  position: fixed;
+  left: 50%;
+  bottom: 48px;
+  z-index: 40;
   display: flex;
-  flex-direction: column;
-  gap: 16px;
-  width: 100%;
+  justify-content: center;
+  width: max-content;
+  max-width: calc(100vw - 32px);
+  opacity: 1;
+  transform: translateX(-50%);
+  transition: opacity 160ms ease;
 }
 
-.nav-row {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  height: 32px;
-  gap: 16px;
+.portfolio-nav.is-scrolled {
+  opacity: 0.5;
 }
 
-.archive-label {
-  margin: 0;
-  width: 231px;
-  color: var(--color-muted);
-  font-size: 16px;
-  line-height: 20px;
+.portfolio-nav.is-scrolled:hover,
+.portfolio-nav.is-scrolled:focus-within {
+  opacity: 1;
 }
 
 .nav {
   display: flex;
   align-items: center;
+  justify-content: center;
   gap: 32px;
-  height: 100%;
+  height: 32px;
+  padding: 16px 32px;
+  border-radius: 999px;
+  background: #ffffff;
+  box-sizing: content-box;
 }
 
-.nav a {
+.nav > a,
+.nav-work-link {
   display: flex;
   align-items: center;
   justify-content: center;
   width: 84px;
-  height: 100%;
+  height: 32px;
   color: var(--color-accent);
   font-size: 16px;
   line-height: 18px;
   text-align: center;
 }
 
-.nav a[aria-current="page"] {
+.nav-work-link {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  font: inherit;
+  letter-spacing: inherit;
+  cursor: pointer;
+}
+
+.nav > a[aria-current="page"],
+.nav-work-link[aria-current="page"],
+.nav > a:hover,
+.nav > a:focus-visible,
+.nav-work-link:hover,
+.nav-work-link:focus-visible,
+.nav-work:hover .nav-work-link,
+.nav-work:focus-within .nav-work-link,
+.nav-work.is-open .nav-work-link {
   padding: 5px 12px;
   border-radius: 100px;
   background: #e5dff2;
+  text-decoration: none;
 }
 
-.nav-divider {
+.nav-work {
+  position: relative;
+  display: flex;
+  align-items: center;
+  height: 32px;
+}
+
+.work-index {
+  position: absolute;
+  bottom: calc(100% + 20px);
+  left: 0;
+  z-index: 30;
+  display: none;
+  flex-direction: column;
+  align-items: flex-start;
+  width: 300px;
+  padding: 8px 16px;
+  border: 1px solid #cbc4da;
+  border-radius: 12px;
+  background: #faf6fc;
+}
+
+.work-index::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 100%;
+  height: 24px;
+}
+
+.nav-work:hover .work-index,
+.nav:hover .nav-work.is-open .work-index,
+.nav-work:focus-within .work-index,
+.nav-work.is-open .work-index {
+  display: flex;
+}
+
+.work-index-heading {
+  margin: 0;
+  width: 100%;
+  padding: 8px 4px 12px;
+  color: #302b66;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 16px;
+}
+
+.work-index-divider {
   width: 100%;
   height: 1px;
   background: #cbc4daab;
+}
+
+.work-index-menu {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  width: 100%;
+  padding-top: 4px;
+}
+
+.work-index-menu a {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: max-content;
+  max-width: 100%;
+  padding: 8px 12px;
+  color: #302b66;
+  font-size: 16px;
+  line-height: 20px;
+  white-space: nowrap;
+}
+
+.work-index-menu a span:first-child {
+  font-size: 12px;
+  line-height: 16px;
+}
+
+.work-index-menu a:hover,
+.work-index-menu a:focus-visible {
+  border-radius: 100px;
+  background: #e5dff2;
+  text-decoration: none;
 }
 
 .work-intro h1 {
@@ -583,8 +692,9 @@
 
 .record-media {
   position: relative;
-  flex: 1 1 0;
-  min-width: 0;
+  flex: 0 0 184px;
+  width: 184px;
+  min-width: 184px;
   height: 99.429px;
   overflow: hidden;
   border: 1px solid #fff;
@@ -672,7 +782,7 @@
 .about-banner {
   overflow: hidden;
   border-radius: 24px;
-  background: #ddd6ee;
+  background: #ddd6ee url("/about/banner-bg.png") center / cover no-repeat;
 }
 
 .about-banner img {
@@ -685,6 +795,12 @@
   display: flex;
   flex-direction: column;
   gap: 12px;
+}
+
+.about-divider {
+  width: 100%;
+  height: 1px;
+  background: #cbc4daab;
 }
 
 .about-section .index {
@@ -911,12 +1027,22 @@
   transform: rotate(14deg);
 }
 
+.case-hero-cisco {
+  min-height: 0;
+}
+
 .case-hero-cisco .case-hero-copy {
   background: #263a29;
 }
 
-.case-hero-cisco .case-hero-copy h1 {
-  max-width: 12ch;
+.case-hero-cisco .case-hero-media {
+  min-height: 0;
+}
+
+.case-hero-cisco .case-hero-copy h1,
+.case-hero-cisco .case-hero-copy p:not(.mono) {
+  width: 100%;
+  max-width: none;
 }
 
 .case-hero-cisco .case-hero-outcome {
@@ -924,13 +1050,14 @@
 }
 
 .case-hero-console {
-  display: grid;
-  place-items: center;
-  padding: 20px;
+  overflow: hidden;
+  padding: 0;
   background: #e8ece6;
 }
 
 .case-hero-console img {
+  position: absolute;
+  inset: 0;
   display: block;
   width: 100%;
   height: 100%;
@@ -938,15 +1065,24 @@
   object-position: center;
 }
 
-.case-meta-cisco article,
 .case-card-mint {
   background: #f4f8ee;
+}
+
+.cisco-header-color {
+  color: #36532b;
+  font-family: var(--font-mono);
+  font-weight: 500;
+  font-style: normal;
+}
+
+.cisco-text-color {
+  color: #445442;
 }
 
 .need-card {
   display: flex;
   flex-direction: column;
-  gap: 8px;
   padding: 16px;
   border-radius: 18px;
   background: #fff;
@@ -971,8 +1107,8 @@
   display: grid;
   grid-template-columns: auto 1fr;
   gap: 24px;
-  align-items: center;
-  padding: 20px 24px;
+  align-items: start;
+  padding: 20px 16px;
   border-radius: 20px;
   background: #fff;
 }
@@ -1020,7 +1156,7 @@
 .quote-card {
   display: flex;
   flex-direction: column;
-  justify-content: center;
+  justify-content: start;
   gap: 16px;
   margin: 0;
   padding: 28px;
@@ -1219,6 +1355,11 @@
   background: #fff;
 }
 
+.case-meta-cisco article {
+  border-color: #d9ddda;
+  background: #f8fbf2;
+}
+
 .case-meta .mono,
 .case-card .mono,
 .solution-card .mono,
@@ -1312,6 +1453,9 @@
 
 .case-card-white {
   background: #fff;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
 }
 
 .case-card-navy {
@@ -1367,6 +1511,7 @@
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 12px;
+  height: 100%;
 }
 
 .challenge-card {
@@ -1435,7 +1580,6 @@
   display: flex;
   flex-direction: column;
   gap: 10px;
-  margin: 16px 0 0;
   padding: 0;
   list-style: none;
 }
@@ -1567,7 +1711,7 @@
 
 .more-projects-head {
   display: flex;
-  align-items: baseline;
+  align-items: start;
   justify-content: space-between;
   gap: 16px;
   margin-bottom: 20px;
@@ -1592,6 +1736,10 @@
   gap: 8px;
   min-height: 180px;
   padding: 24px;
+}
+
+.more-card-identity {
+  display: contents;
 }
 
 .more-cisco {
@@ -1619,11 +1767,22 @@
   .about-page,
   .case-page {
     padding: 20px;
+    padding-bottom: 128px;
+  }
+
+  .work-index {
+    left: 50%;
+    right: auto;
+    transform: translateX(-50%);
   }
 
   .landing,
   .about-layout {
     flex-direction: column;
+  }
+
+  .case-hero-cisco .case-hero-media {
+    aspect-ratio: 2400 / 1559;
   }
 
   .case-hero,
@@ -1668,6 +1827,12 @@
     flex: 1 1 auto;
   }
 
+  .record-media {
+    flex: 0 0 184px;
+    width: 184px;
+    min-width: 184px;
+  }
+
   .portrait-aurora {
     height: auto;
     aspect-ratio: 334 / 309.476;
@@ -1688,7 +1853,12 @@
   .about-page,
   .case-page {
     gap: 16px;
-    padding: 12px;
+    padding: 12px 18px;
+    padding-bottom: 120px;
+  }
+
+  .portfolio-nav {
+    bottom: 24px;
   }
 
   .rail,
@@ -1704,7 +1874,6 @@
     line-height: 42px;
   }
 
-  .nav-row,
   .nav,
   .hp-card,
   .record,
@@ -1713,12 +1882,8 @@
     flex-wrap: wrap;
   }
 
-  .nav-row {
-    height: auto;
-  }
-
-  .archive-label,
-  .nav a,
+  .nav > a,
+  .nav-work-link,
   .record-copy,
   .record-copy h2,
   .record-copy p,
@@ -1726,6 +1891,25 @@
     width: auto;
     max-width: none;
     white-space: normal;
+  }
+
+  .nav {
+    position: relative;
+    height: auto;
+    gap: 16px;
+    padding: 8px 16px;
+  }
+
+  .nav-work {
+    position: relative;
+  }
+
+  .work-index {
+    bottom: calc(100% + 12px);
+    left: 50%;
+    right: auto;
+    width: min(300px, calc(100vw - 32px));
+    transform: translateX(-50%);
   }
 
   .hp-card {
@@ -1736,6 +1920,11 @@
     white-space: normal;
   }
 
+  .featured-media {
+    height: auto;
+    aspect-ratio: 720 / 335.789;
+  }
+
   .record {
     align-items: stretch;
     padding: 16px;
@@ -1743,8 +1932,12 @@
 
   .record-media {
     width: 100%;
+    min-width: 0;
+    flex: 1 1 100%;
     flex-basis: 100%;
     height: 140px;
+    max-width: 350px;
+    margin-inline: auto;
   }
 
   .journey-card,
@@ -1775,5 +1968,773 @@
 
   .case-hero-media {
     min-height: 320px;
+  }
+
+  .case-hero-cisco .case-hero-media {
+    min-height: 0;
+  }
+}
+
+.case-page-cisco .case-masthead,
+.case-page-cisco .case-masthead p,
+.case-page-cisco .case-masthead p:last-child {
+  color: #36532b;
+  font-family: var(--font-mono);
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.case-page-cisco .case-hero-cisco .case-hero-copy {
+  background: #203a27;
+}
+
+.case-page-cisco .case-hero-copy .mono {
+  color: #d8ebb7;
+  font-size: 14px;
+}
+
+.case-page-cisco .case-hero-copy h1 {
+  color: #fff;
+  font-family: var(--font-sans);
+  font-size: 48px;
+  font-weight: 700;
+}
+
+.case-page-cisco .case-hero-copy p:not(.mono) {
+  color: #f8fbf2;
+  font-size: 20px;
+  font-weight: 400;
+}
+
+.case-page-cisco .case-hero-cisco .case-hero-outcome {
+  color: #e8f3bd !important;
+  font-size: 14px;
+}
+
+.case-page-cisco .case-hero-console {
+  background: #e6e6e6;
+}
+
+.case-page-cisco .case-meta-cisco article {
+  border-color: #d9ddda;
+  background: #f8fbf2;
+}
+
+.case-page-cisco .case-meta-cisco .cisco-header-color,
+.case-page-cisco .case-meta-cisco article p:first-child {
+  color: #36532b;
+  font-family: var(--font-mono);
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.case-page-cisco .case-meta-cisco .cisco-text-color,
+.case-page-cisco .case-meta article p:last-child {
+  color: #445442;
+  font-family: var(--font-sans);
+  font-size: 16px;
+  font-weight: 500;
+}
+
+.case-page-cisco .case-section {
+  border-top-color: #d9ded4;
+}
+
+.case-page-cisco .case-section .index,
+.case-page-cisco .problem-bar .mono,
+.case-page-cisco .case-card .mono,
+.case-page-cisco .solution-card .mono,
+.case-page-cisco .case-figure figcaption {
+  color: #36532b;
+  font-family: var(--font-mono);
+  font-weight: 500;
+}
+
+.case-page-cisco .case-section .index,
+.case-page-cisco .problem-bar .mono,
+.case-page-cisco .case-card .mono,
+.case-page-cisco .solution-card .mono {
+  font-size: 14px;
+}
+
+.case-page-cisco .case-figure figcaption {
+  font-size: 12px;
+}
+
+.case-page-cisco .case-section h2 {
+  color: #20291f;
+  font-family: var(--font-sans);
+  font-size: 48px;
+  font-weight: 700;
+}
+
+.case-page-cisco .case-card-mint {
+  border-color: #ffffffe0;
+  background: #edf4e3;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.case-page-cisco .case-label {
+  color: #50467b;
+  font-family: var(--font-mono);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.case-page-cisco .case-serif {
+  color: #25243a;
+  font-family: "Fraunces", Georgia, serif;
+  font-size: 26px;
+  font-style: italic;
+  font-weight: 400;
+}
+
+.case-page-cisco .case-split-summary .case-card-mint > p:not(.case-label) {
+  color: #56546c;
+  font-size: 16px;
+}
+
+.case-page-cisco .case-strategy .case-card-mint,
+.case-page-cisco .next-grid .case-card-mint {
+  border-color: transparent;
+}
+
+.case-page-cisco .case-problem {
+  background: #f8fbf2;
+}
+
+.case-page-cisco .case-problem h3,
+.case-page-cisco .case-research h3,
+.case-page-cisco .case-strategy h3,
+.case-page-cisco .next-grid h3 {
+  color: #20291f;
+  font-family: var(--font-sans);
+  font-size: 24px;
+  font-weight: 700;
+}
+
+.case-page-cisco .need-card {
+  background: #fff;
+}
+
+.case-page-cisco .need-card h4 {
+  color: #20291f;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.case-page-cisco .need-card p,
+.case-page-cisco .case-research p,
+.case-page-cisco .finding-list p,
+.case-page-cisco .case-lede,
+.case-page-cisco .case-strategy .case-card-mint p:not(.mono),
+.case-page-cisco .problem-bar p:last-child,
+.case-page-cisco .solution-card p,
+.case-page-cisco .next-grid .case-card p:not(.mono) {
+  color: #445442;
+}
+
+.case-page-cisco .case-research p,
+.case-page-cisco .finding-list p,
+.case-page-cisco .case-lede,
+.case-page-cisco .case-strategy .case-card-mint p:not(.mono),
+.case-page-cisco .problem-bar p:last-child,
+.case-page-cisco .solution-card p,
+.case-page-cisco .next-grid .case-card p:not(.mono) {
+  font-size: 18px;
+}
+
+.case-page-cisco .finding-list h3,
+.case-page-cisco .solution-card h3 {
+  color: #20291f;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.case-page-cisco .problem-bar,
+.case-page-cisco .solution-card,
+.case-page-cisco .case-card-white {
+  background: #fff;
+}
+
+.case-page-cisco .case-research .case-card-mint,
+.case-page-cisco .testing-split .case-card-mint {
+  border-color: transparent;
+  background: #f8fbf2;
+}
+
+.case-page-cisco .quote-card {
+  background: #203a27;
+}
+
+.case-page-cisco .quote-card .mono {
+  color: #d8ebb7;
+  font-size: 14px;
+}
+
+.case-page-cisco .quote-card .case-serif {
+  color: #fff;
+  font-family: var(--font-display);
+  font-size: 36px;
+  font-weight: 500;
+}
+
+.case-page-cisco .archive-footer,
+.case-page-cisco .archive-footer .end,
+.case-page-cisco .back-to-top {
+  color: #36532b;
+  font-family: var(--font-mono);
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.case-page-cisco .more-projects h2 {
+  color: #25243a;
+  font-family: var(--font-display);
+  font-size: 48px;
+  font-weight: 500;
+}
+
+.case-page-cisco .more-projects-head a {
+  color: #50467b;
+  font-size: 14px;
+}
+
+.case-page-cisco .more-card {
+  border-color: #ffffffd1;
+}
+
+.case-page-cisco .more-expedia {
+  background: #fdfaf2;
+}
+
+.case-page-cisco .more-genemod {
+  background: #eff6fcf5;
+}
+
+.case-page-cisco .more-card .index,
+.case-page-cisco .more-card span {
+  color: #50467b;
+  font-size: 13px;
+}
+
+.case-page-cisco .more-card h3 {
+  color: #25243a;
+  font-size: 28px;
+  font-weight: 700;
+}
+
+.case-page-cisco .more-card p {
+  color: #56546c;
+  font-size: 16px;
+}
+
+.case-page-cisco {
+  padding: 72px 64px 136px;
+}
+
+.case-page-cisco .case-study {
+  gap: 32px;
+  padding: 0;
+}
+
+.case-page-cisco .nav > a,
+.case-page-cisco .nav-work-link {
+  color: #302b66;
+}
+
+.case-page-cisco .nav-work-link[aria-current="page"],
+.case-page-cisco .nav-work:hover .nav-work-link,
+.case-page-cisco .nav-work:focus-within .nav-work-link,
+.case-page-cisco .nav-work.is-open .nav-work-link {
+  color: #50467b;
+}
+
+.case-page-cisco .case-masthead,
+.case-page-cisco .case-masthead p,
+.case-page-cisco .case-section .index,
+.case-page-cisco .problem-bar .mono,
+.case-page-cisco .case-card .mono,
+.case-page-cisco .solution-card .mono,
+.case-page-cisco .case-hero-copy .mono,
+.case-page-cisco .case-meta-cisco article p:first-child,
+.case-page-cisco .quote-card .mono {
+  letter-spacing: 0.65px;
+  line-height: 19px;
+}
+
+.case-page-cisco .case-hero {
+  grid-template-columns: minmax(0, 592px) minmax(0, 1fr);
+  border-radius: 24px;
+}
+
+.case-page-cisco .case-hero-copy {
+  gap: 17px;
+  justify-content: flex-start;
+  padding: 32px;
+  border-radius: 24px 0 0 24px;
+}
+
+.case-page-cisco .case-hero-copy .mono,
+.case-page-cisco .case-hero-copy h1,
+.case-page-cisco .case-hero-cisco .case-hero-outcome {
+  max-width: 528px;
+}
+
+.case-page-cisco .case-hero-copy h1 {
+  letter-spacing: -0.03em;
+  line-height: 54px;
+}
+
+.case-page-cisco .case-hero-copy p:not(.mono) {
+  max-width: 505px;
+  line-height: 29px;
+}
+
+.case-page-cisco .case-hero-console {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding: 16px 16px 0;
+  border-radius: 0 24px 24px 0;
+  background: #e6e6e6;
+}
+
+.case-page-cisco .case-hero-console img {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  bottom: 0;
+  left: 16px;
+  width: calc(100% - 32px);
+  height: calc(100% - 16px);
+  object-fit: contain;
+  object-position: bottom center;
+}
+
+.case-page-cisco .case-meta {
+  gap: 16px;
+}
+
+.case-page-cisco .case-meta-cisco article {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 16px 32px;
+  border-radius: 10px;
+}
+
+.case-page-cisco .case-meta article p:last-child {
+  line-height: 22px;
+}
+
+.case-page-cisco .case-section {
+  gap: 24px;
+  padding-top: 0;
+  border-top: 0;
+}
+
+.case-page-cisco .case-section-heading {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.case-page-cisco .cisco-rule {
+  width: 100%;
+  height: 1px;
+  border: 0;
+  background-color: #d9ded4;
+}
+
+.case-page-cisco .case-section h2 {
+  letter-spacing: -0.03em;
+  line-height: 58px;
+}
+
+.case-page-cisco .case-split-summary {
+  grid-template-columns: 326px minmax(0, 1fr);
+  gap: 16px;
+}
+
+.case-page-cisco .case-split-summary .case-card-mint {
+  padding: 16px 32px;
+  border-radius: 24px;
+}
+
+.case-page-cisco .case-label {
+  letter-spacing: 0.55px;
+  line-height: 16px;
+}
+
+.case-page-cisco .case-serif {
+  letter-spacing: -0.55px;
+  line-height: 28px;
+}
+
+.case-page-cisco .case-split-summary .case-card-mint > p:not(.case-label) {
+  line-height: 24px;
+}
+
+.case-page-cisco .case-problem {
+  gap: 12px;
+  padding: 24px;
+  border-radius: 24px;
+}
+
+.case-page-cisco .case-problem h3 {
+  line-height: 30px;
+}
+
+.case-page-cisco .challenge-grid {
+  flex: 1;
+  height: 100%;
+  min-height: 0;
+  align-content: stretch;
+  grid-template-rows: auto 1fr;
+  row-gap: 8px;
+}
+
+.case-page-cisco .need-card {
+  display: grid;
+  grid-row: span 2;
+  grid-template-rows: subgrid;
+  align-content: start;
+  border-radius: 12px;
+}
+
+.case-page-cisco .need-card h4,
+.case-page-cisco .need-card p {
+  line-height: 20px;
+}
+
+.case-page-cisco .need-card h4 {
+  align-self: start;
+  height: fit-content;
+}
+
+.case-page-cisco .problem-bar {
+  gap: 32px;
+  padding: 16px 32px;
+  border-radius: 18px;
+}
+
+.case-page-cisco .case-research p,
+.case-page-cisco .finding-list p,
+.case-page-cisco .case-lede,
+.case-page-cisco .case-strategy .case-card-mint p:not(.mono),
+.case-page-cisco .next-grid .case-card p:not(.mono) {
+  line-height: 30px;
+}
+
+.case-page-cisco .problem-bar p:last-child {
+  line-height: 20px;
+}
+
+.case-page-cisco .case-research {
+  grid-template-columns: 550px minmax(0, 1fr);
+  gap: 24px;
+}
+
+.case-page-cisco .case-research .case-card-mint {
+  padding: 20px;
+  border-radius: 18px;
+}
+
+.case-page-cisco .case-research h3,
+.case-page-cisco .case-strategy h3,
+.case-page-cisco .next-grid h3 {
+  line-height: 30px;
+}
+
+.case-page-cisco .finding-list h3 {
+  line-height: 24px;
+}
+
+.case-page-cisco .artifact-stack {
+  gap: 10px;
+}
+
+.case-page-cisco .artifact-stack .case-figure,
+.case-page-cisco .case-strategy .case-figure {
+  padding: 12px;
+  overflow: hidden;
+  border-radius: 16px;
+  background: #fff;
+}
+
+.case-page-cisco .artifact-stack .case-figure:first-child,
+.case-page-cisco .artifact-stack .case-figure:last-child {
+  height: auto;
+}
+
+.case-page-cisco .artifact-stack .case-figure img,
+.case-page-cisco .case-strategy .case-figure img {
+  width: 100%;
+  height: calc(100% - 21px);
+  object-fit: cover;
+}
+
+.case-page-cisco .artifact-stack .case-figure img {
+  height: auto;
+  object-fit: contain;
+}
+
+.case-page-cisco .case-figure figcaption {
+  margin-top: 4px;
+  letter-spacing: 0.65px;
+  line-height: 17px;
+}
+
+.case-page-cisco .case-strategy {
+  grid-template-columns: 636px minmax(0, 1fr);
+  gap: 16px;
+}
+
+.case-page-cisco .case-strategy .case-card-mint {
+  padding: 24px 32px;
+  border-radius: 24px;
+}
+
+.case-page-cisco .solution-grid,
+.case-page-cisco .refine-grid {
+  gap: 16px;
+}
+
+.case-page-cisco .solution-card {
+  gap: 8px;
+  padding: 16px;
+  border-color: transparent;
+  border-radius: 12px;
+}
+
+.case-page-cisco .solution-stage,
+.case-page-cisco .solution-stage-ui {
+  min-height: 0;
+  padding: 0;
+  border-radius: 0;
+  background: transparent;
+}
+
+.case-page-cisco .solution-stage img,
+.case-page-cisco .solution-stage-ui img {
+  width: 100%;
+  max-width: 100%;
+  height: 272px;
+  object-fit: cover;
+  object-position: top center;
+}
+
+.case-page-cisco .solution-card h3,
+.case-page-cisco .solution-card p {
+  line-height: 24px;
+}
+
+.case-page-cisco .solution-card h3 {
+  line-height: 30px;
+}
+
+.case-page-cisco .testing-split {
+  grid-template-columns: minmax(0, 1fr) 400px;
+  gap: 24px;
+}
+
+.case-page-cisco .testing-split .case-card-mint {
+  padding: 24px 32px;
+  border-radius: 18px;
+}
+
+.case-page-cisco .quote-card {
+  gap: 24px;
+  min-height: 315px;
+  padding: 32px;
+  border-radius: 22px;
+}
+
+.case-page-cisco .quote-card .case-serif {
+  line-height: 48px;
+}
+
+.case-page-cisco .refine-grid .solution-card {
+  gap: 12px;
+  padding: 14px;
+  border-radius: 16px;
+}
+
+.case-page-cisco .refine-grid .solution-stage img,
+.case-page-cisco .refine-grid .solution-stage-ui img {
+  height: auto;
+  aspect-ratio: 287 / 121;
+  border-radius: 12px;
+}
+
+.case-page-cisco .refine-grid-pair .solution-stage img,
+.case-page-cisco .refine-grid-pair .solution-stage-ui img {
+  aspect-ratio: auto;
+  height: 220px;
+}
+
+.case-page-cisco .case-outcome .refine-grid .solution-stage img,
+.case-page-cisco .case-outcome .refine-grid .solution-stage-ui img {
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  max-height: none;
+  aspect-ratio: auto;
+  object-fit: contain;
+  object-position: center;
+}
+
+.case-page-cisco .next-grid {
+  gap: 16px;
+}
+
+.case-page-cisco .next-grid .case-card {
+  padding: 16px 32px;
+  border-color: transparent;
+  border-radius: 12px;
+}
+
+.case-page-cisco .next-grid h3 {
+  line-height: 27px;
+}
+
+.case-page-cisco .archive-footer {
+  line-height: 18px;
+}
+
+.case-page-cisco .more-projects {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  padding: 32px;
+  overflow: hidden;
+  border-radius: 24px;
+  background: transparent;
+}
+
+.case-page-cisco .more-projects::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: url("/cases/cisco/more-projects-bg.png") center / cover no-repeat;
+  opacity: 0.7;
+  pointer-events: none;
+}
+
+.case-page-cisco .more-projects-head,
+.case-page-cisco .more-projects-grid {
+  position: relative;
+  z-index: 1;
+}
+
+.case-page-cisco .more-projects-head {
+  margin-bottom: 0;
+}
+
+.case-page-cisco .more-projects h2 {
+  letter-spacing: 0.02em;
+  line-height: 50px;
+}
+
+.case-page-cisco .more-projects-head a {
+  line-height: 20px;
+}
+
+.case-page-cisco .more-projects-grid {
+  gap: 24px;
+}
+
+.case-page-cisco .more-card {
+  gap: 12px;
+  min-height: 0;
+  padding: 32px;
+  border-radius: 20px;
+}
+
+.case-page-cisco .more-card-identity {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.case-page-cisco .more-card .index {
+  line-height: 18px;
+}
+
+.case-page-cisco .more-card h3 {
+  line-height: 34px;
+}
+
+.case-page-cisco .more-card p {
+  line-height: 23px;
+}
+
+.case-page-cisco .more-card span {
+  line-height: 20px;
+}
+
+@media (max-width: 1100px) {
+  .case-page-cisco {
+    padding: 40px 20px 128px;
+  }
+
+  .case-page-cisco .case-hero,
+  .case-page-cisco .case-split-summary,
+  .case-page-cisco .case-research,
+  .case-page-cisco .case-strategy,
+  .case-page-cisco .testing-split {
+    grid-template-columns: 1fr;
+  }
+
+  .case-page-cisco .challenge-grid {
+    flex: none;
+    height: auto;
+    grid-template-rows: none;
+    row-gap: 0;
+  }
+
+  .case-page-cisco .need-card {
+    grid-row: auto;
+    grid-template-rows: auto auto;
+    gap: 8px;
+  }
+
+  .case-page-cisco .case-hero-copy,
+  .case-page-cisco .case-hero-console {
+    border-radius: 0;
+  }
+
+  .case-page-cisco .case-hero-copy {
+    border-radius: 24px 24px 0 0;
+  }
+
+  .case-page-cisco .case-hero-console {
+    min-height: 0;
+    padding: 0;
+    aspect-ratio: 2400 / 1559;
+    border-radius: 0 0 24px 24px;
+  }
+
+  .case-page-cisco .case-hero-console img {
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+}
+
+@media (max-width: 720px) {
+  .case-page-cisco {
+    padding: 24px 18px 120px;
+  }
+
+  .case-page-cisco .case-section h2,
+  .case-page-cisco .more-projects h2,
+  .case-page-cisco .case-hero-copy h1 {
+    font-size: 36px;
+    line-height: 1.15;
   }
 }

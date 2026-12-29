@@ -29,8 +29,10 @@ const { projects } = Astro.props;
       {
         projects.map((project) => (
           <a class={`more-card more-${project.tone}`} href={project.href}>
-            <p class="index mono">{project.index}</p>
-            <h3>{project.title}</h3>
+            <div class="more-card-identity">
+              <p class="index mono">{project.index}</p>
+              <h3>{project.title}</h3>
+            </div>
             <p>{project.copy}</p>
             <span class="mono">READ CASE STUDY&nbsp;&nbsp;→</span>
           </a>

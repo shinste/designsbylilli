@@ -8,12 +8,7 @@ import PortfolioNav from "../components/navigation/PortfolioNav.astro";
   title="Cisco Meraki Security Center · Lilli An"
   description="A product design case study on redesigning Cisco Meraki Security Center so administrators could see and respond to security events across their organization."
 >
-  <div class="landing-bg" aria-hidden="true">
-    <img src="/landing/bg.png" alt="" />
-  </div>
-  <div class="landing-bg-wash" aria-hidden="true"></div>
-
-  <div class="case-page">
+  <div class="case-page case-page-cisco">
     <PortfolioNav current="work" />
 
     <main class="case-study">
@@ -42,25 +37,27 @@ import PortfolioNav from "../components/navigation/PortfolioNav.astro";
 
       <section class="case-meta case-meta-cisco" aria-label="Project details">
         <article>
-          <p class="mono">MY CONTRIBUTION</p>
-          <p>Research, design, and prototyping</p>
+          <p class="cisco-header-color">MY CONTRIBUTION</p>
+          <p class="cisco-text-color">Research, design, and prototyping</p>
         </article>
         <article>
-          <p class="mono">TEAM</p>
-          <p>Cisco Meraki · MX Security</p>
+          <p class="cisco-header-color">TEAM</p>
+          <p class="cisco-text-color">Cisco Meraki · MX Security</p>
         </article>
         <article>
-          <p class="mono">TIMELINE</p>
-          <p>Product Designer · Nov 2024 - Apr 2025</p>
+          <p class="cisco-header-color">TIMELINE</p>
+          <p class="cisco-text-color">Product Designer · Nov 2024 - Apr 2025</p>
         </article>
       </section>
 
       <section class="case-section" aria-labelledby="cisco-summary">
-        <p class="index mono">00&nbsp;&nbsp;/&nbsp;&nbsp;EXECUTIVE SUMMARY</p>
-        <h2 id="cisco-summary">Mission: Make Security Center the source of truth</h2>
+        <div class="case-section-heading">
+          <p class="index mono">00&nbsp;&nbsp;/&nbsp;&nbsp;EXECUTIVE SUMMARY</p>
+          <h2 id="cisco-summary">Mission: Make Security Center the source of truth</h2>
+        </div>
 
         <div class="case-split case-split-summary">
-          <article class="case-card case-card-mint">
+          <article class="case-card case-card-mint flex flex-col gap-3">
             <p class="case-label">Executive Summary</p>
             <h3 class="case-serif">A central place to view and respond to security events.</h3>
             <p>
@@ -73,11 +70,11 @@ import PortfolioNav from "../components/navigation/PortfolioNav.astro";
             <h3>What security specialists needed</h3>
             <div class="challenge-grid">
               <article class="need-card">
-                <h4>Respond quickly</h4>
+                <h4 class="leading-none">Respond quickly</h4>
                 <p>Act on internal and external security incidents.</p>
               </article>
               <article class="need-card">
-                <h4>Work from shared information</h4>
+                <h4 class="leading-tight">Work from shared information</h4>
                 <p>Give security admins the same information to plan a response.</p>
               </article>
               <article class="need-card">
@@ -97,12 +94,16 @@ import PortfolioNav from "../components/navigation/PortfolioNav.astro";
         </div>
       </section>
 
+      <div class="cisco-rule" aria-hidden="true"></div>
+
       <section class="case-section" aria-labelledby="cisco-research">
-        <p class="index mono">01&nbsp;&nbsp;/&nbsp;&nbsp;RESEARCH & DISCOVERY</p>
-        <h2 id="cisco-research">What makes an events table useful?</h2>
+        <div class="case-section-heading">
+          <p class="index mono">01&nbsp;&nbsp;/&nbsp;&nbsp;RESEARCH & DISCOVERY</p>
+          <h2 id="cisco-research">What makes an events table useful?</h2>
+        </div>
         <div class="case-research">
           <article class="case-card case-card-mint">
-            <h3>User research and competitive analysis</h3>
+            <h3 class="mb-3!">User research and competitive analysis</h3>
             <p>
               I looked at Cisco Umbrella, Palo Alto Networks, Firewall Management Center, and
               Fortinet to compare how security tools present and organize event data.
@@ -141,9 +142,13 @@ import PortfolioNav from "../components/navigation/PortfolioNav.astro";
         </div>
       </section>
 
+      <div class="cisco-rule" aria-hidden="true"></div>
+
       <section class="case-section" aria-labelledby="cisco-strategy">
-        <p class="index mono">02&nbsp;&nbsp;/&nbsp;&nbsp;PRODUCT STRATEGY</p>
-        <h2 id="cisco-strategy">Start with the Events investigation workflow</h2>
+        <div class="case-section-heading">
+          <p class="index mono">02&nbsp;&nbsp;/&nbsp;&nbsp;PRODUCT STRATEGY</p>
+          <h2 id="cisco-strategy">Start with the Events investigation workflow</h2>
+        </div>
         <div class="case-strategy">
           <article class="case-card case-card-mint">
             <p class="mono">PHASE ONE&nbsp;&nbsp;/&nbsp;&nbsp;SECURITY CENTER EVENTS</p>
@@ -164,9 +169,13 @@ import PortfolioNav from "../components/navigation/PortfolioNav.astro";
         </div>
       </section>
 
+      <div class="cisco-rule" aria-hidden="true"></div>
+
       <section class="case-section" aria-labelledby="cisco-solution">
-        <p class="index mono">03&nbsp;&nbsp;/&nbsp;&nbsp;THE SOLUTION</p>
-        <h2 id="cisco-solution">Find, filter, and investigate in one place</h2>
+        <div class="case-section-heading">
+          <p class="index mono">03&nbsp;&nbsp;/&nbsp;&nbsp;THE SOLUTION</p>
+          <h2 id="cisco-solution">Find, filter, and investigate in one place</h2>
+        </div>
         <p class="case-lede">
           Early concepts explored three ways to make the Events table work better for security
           specialists. The screens below show the concepts before refinement.
@@ -199,9 +208,13 @@ import PortfolioNav from "../components/navigation/PortfolioNav.astro";
         </div>
       </section>
 
+      <div class="cisco-rule" aria-hidden="true"></div>
+
       <section class="case-section" aria-labelledby="cisco-testing">
-        <p class="index mono">04&nbsp;&nbsp;/&nbsp;&nbsp;CONCEPT TESTING</p>
-        <h2 id="cisco-testing">What the first concept missed</h2>
+        <div class="case-section-heading">
+          <p class="index mono">04&nbsp;&nbsp;/&nbsp;&nbsp;CONCEPT TESTING</p>
+          <h2 id="cisco-testing">What the first concept missed</h2>
+        </div>
         <div class="testing-split">
           <article class="case-card case-card-mint">
             <p>
@@ -230,9 +243,13 @@ import PortfolioNav from "../components/navigation/PortfolioNav.astro";
         </div>
       </section>
 
-      <section class="case-section" aria-labelledby="cisco-outcome">
-        <p class="index mono">05&nbsp;&nbsp;/&nbsp;&nbsp;OUTCOME & NEXT STEPS</p>
-        <h2 id="cisco-outcome">A refined prototype, not a measured launch</h2>
+      <div class="cisco-rule" aria-hidden="true"></div>
+
+      <section class="case-section case-outcome" aria-labelledby="cisco-outcome">
+        <div class="case-section-heading">
+          <p class="index mono">05&nbsp;&nbsp;/&nbsp;&nbsp;OUTCOME & NEXT STEPS</p>
+          <h2 id="cisco-outcome">A refined prototype, not a measured launch</h2>
+        </div>
         <p class="case-lede">
           The refined design made filters easier to edit and save, improved access to the
           information drawer, and let administrators customize the table. The original case
@@ -242,7 +259,7 @@ import PortfolioNav from "../components/navigation/PortfolioNav.astro";
         <div class="refine-grid">
           <article class="solution-card">
             <div class="solution-stage solution-stage-ui">
-              <img src="/cases/cisco/refine-pills.png" alt="Refined Security Center table with filter pills above the events list" />
+              <img src="/cases/cisco/outcome-01.png" alt="Security Center filters for Remote IP, MAC, OS, and Client" />
             </div>
             <p class="mono">REFINEMENT&nbsp;&nbsp;/&nbsp;&nbsp;01</p>
             <h3>Filter pills</h3>
@@ -250,7 +267,7 @@ import PortfolioNav from "../components/navigation/PortfolioNav.astro";
           </article>
           <article class="solution-card">
             <div class="solution-stage solution-stage-ui">
-              <img src="/cases/cisco/refine-tooltips.png" alt="Filter tooltip showing the details behind a selected filter" />
+              <img src="/cases/cisco/outcome-02.png" alt="Security Center MX Events table with organization filters applied" />
             </div>
             <p class="mono">REFINEMENT&nbsp;&nbsp;/&nbsp;&nbsp;02</p>
             <h3>Filter tooltips</h3>
@@ -258,7 +275,7 @@ import PortfolioNav from "../components/navigation/PortfolioNav.astro";
           </article>
           <article class="solution-card">
             <div class="solution-stage solution-stage-ui">
-              <img src="/cases/cisco/refine-drawer.png" alt="Refined information drawer highlighting the selected event row" />
+              <img src="/cases/cisco/outcome-03.png" alt="Malware Alert details drawer open beside the MX Events table" />
             </div>
             <p class="mono">REFINEMENT&nbsp;&nbsp;/&nbsp;&nbsp;03</p>
             <h3>Information drawer</h3>
@@ -277,7 +294,7 @@ import PortfolioNav from "../components/navigation/PortfolioNav.astro";
           </article>
           <article class="solution-card">
             <div class="solution-stage solution-stage-ui">
-              <img src="/cases/cisco/refine-columns.png" alt="Select columns drawer for customizing the Events table" />
+              <img src="/cases/cisco/outcome-05.png" alt="Select columns drawer for customizing the Events table" />
             </div>
             <p class="mono">REFINEMENT&nbsp;&nbsp;/&nbsp;&nbsp;05</p>
             <h3>Customizable columns</h3>
